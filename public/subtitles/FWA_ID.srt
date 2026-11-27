@@ -1,0 +1,53 @@
+1
+00:00:00,000 --> 00:00:13,000
+Pernah membayangkan punya internet rumah tanpa harus menarik kabel fiber optik sampai ke dalam rumah?
+Teknologi ini memang ada. Namanya FWA, atau Fixed Wireless Access.
+
+2
+00:00:13,000 --> 00:00:34,000
+FWA adalah singkatan dari Fixed Wireless Access.
+Sederhananya, FWA menghadirkan akses internet ke lokasi tetap, seperti rumah atau tempat usaha, melalui jaringan radio nirkabel.
+
+3
+00:00:34,000 --> 00:00:55,000
+Semuanya dimulai dari jaringan operator. Data internet dibawa melalui infrastruktur jaringan hingga mencapai base station atau BTS.
+
+4
+00:00:55,000 --> 00:01:20,000
+Ketika rumah berada dalam area layanan dan kondisi sinyal mendukung, perangkat penerima FWA di rumah akan menangkap sinyal radio dari jaringan operator.
+
+5
+00:01:20,000 --> 00:01:42,000
+CPE dirancang untuk menerima koneksi dari jaringan radio operator. Bergantung pada jenis perangkatnya, CPE dapat sekaligus menyediakan fungsi router dan Wi-Fi.
+
+6
+00:01:42,000 --> 00:02:02,000
+Setelah koneksi tersedia, perangkat di rumah dapat terhubung melalui Wi-Fi atau kabel LAN, sesuai kemampuan perangkat.
+
+7
+00:02:02,000 --> 00:02:22,000
+Salah satu keunggulan FWA adalah koneksi menuju rumah menggunakan jaringan nirkabel, sehingga tidak memerlukan penarikan kabel fiber optik sampai ke lokasi pelanggan.
+
+8
+00:02:22,000 --> 00:02:42,000
+Kualitas koneksi FWA dapat dipengaruhi cakupan jaringan, kondisi sinyal, hambatan bangunan, dan kapasitas jaringan.
+
+9
+00:02:42,000 --> 00:03:02,000
+FWA menghubungkan jaringan operator ke rumah melalui sinyal radio. Sementara FTTH menggunakan kabel fiber optik hingga ke rumah pelanggan.
+
+10
+00:03:02,000 --> 00:03:10,000
+Kenali pilihan konektivitas rumah melalui XL SATU, dengan layanan FWA dan Fiber Optic sesuai ketersediaan jaringan.
+
+11
+00:03:10,000 --> 00:03:15,000
+Nikmati internet rumah XL SATU dengan biaya awal nol rupiah!
+
+12
+00:03:15,000 --> 00:03:22,000
+Pilih FWA tanpa kabel fiber atau FTTH fiber optic, dengan pilihan paket sesuai kebutuhan.
+
+13
+00:03:22,000 --> 00:03:30,000
+Cek jaringan dan daftar sekarang di xlhomewifi.web.id, atau WhatsApp 0878-1871-4683. XL SATU, satu solusi untuk rumahmu!
