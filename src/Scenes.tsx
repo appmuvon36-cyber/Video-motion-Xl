@@ -33,8 +33,8 @@ const Backdrop:React.FC=()=>{
    <defs><linearGradient id="skyhill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#72D9A4"/><stop offset="1" stopColor="#159B68"/></linearGradient><radialGradient id="sun"><stop stopColor="#FFF9C9" stopOpacity=".9"/><stop offset="1" stopColor="#FFF9C9" stopOpacity="0"/></radialGradient></defs>
    <circle cx="880" cy="310" r="260" fill="url(#sun)"/>
    <g fill="#FFFFFF" opacity=".76">
-    <g transform={`translate(${130+drift} 240)`}><ellipse cx="0" cy="28" rx="105" ry="34"/><circle cx="-55" cy="5" r="42"/><circle cx="0" cy="-10" r="54"/><circle cx="55" cy="7" r="39/></g>
-    <g transform={`translate(${820-drift} 520) scale(.78)`}><ellipse cx="0" cy="28" rx="105" ry="34"/><circle cx="-55" cy="5" r="42"/><circle cx="0" cy="-10" r="54"/><circle cx="55" cy="7" r="39/></g>
+    <g transform={`translate(${130+drift} 240)`}><ellipse cx="0" cy="28" rx="105" ry="34"/><circle cx="-55" cy="5" r="42"/><circle cx="0" cy="-10" r="54"/><circle cx="55" cy="7" r="39"/></g>
+    <g transform={`translate(${820-drift} 520) scale(.78)`}><ellipse cx="0" cy="28" rx="105" ry="34"/><circle cx="-55" cy="5" r="42"/><circle cx="0" cy="-10" r="54"/><circle cx="55" cy="7" r="39"/></g>
    </g>
    <path d="M0 1530 Q180 1420 370 1515 T760 1490 T1080 1460 V1920 H0Z" fill="url(#skyhill)" opacity=".85"/>
    <path d="M0 1650 Q210 1540 430 1650 T850 1600 T1080 1640 V1920 H0Z" fill="#138B60" opacity=".7"/>
