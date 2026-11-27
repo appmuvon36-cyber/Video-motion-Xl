@@ -1,0 +1,10 @@
+UPLOAD LOGO XL HOME DI SINI
+
+Simpan file logo resmi dengan nama persis:
+xlhome-logo.png
+
+Path akhir:
+public/assets/xlhome-logo.png
+
+Jangan ubah nama atau lokasi file. Komponen Remotion mengambil logo dari:
+staticFile("assets/xlhome-logo.png")

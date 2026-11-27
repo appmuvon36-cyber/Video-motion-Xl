@@ -1,0 +1,21 @@
+UPLOAD 13 FILE VOICE-OVER DI SINI
+
+Simpan semua MP3 dengan nama persis berikut:
+01-opening.mp3
+02-pengertian-fwa.mp3
+03-jaringan-bts.mp3
+04-sinyal-ke-rumah.mp3
+05-perangkat-cpe.mp3
+06-perangkat-pengguna.mp3
+07-manfaat.mp3
+08-faktor-kualitas.mp3
+09-fwa-vs-ftth.mp3
+10-xlhome-intro.mp3
+11-promo.mp3
+12-paket-harga.mp3
+13-cta.mp3
+
+Path akhir:
+public/audio/voiceover/
+
+Nama file harus persis agar pemanggilan audio di src/XLHomeFWA.tsx cocok.
