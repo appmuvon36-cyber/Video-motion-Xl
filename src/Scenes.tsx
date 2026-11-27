@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,Img,interpolate,spring,staticFile,useCurrentFrame,useVideoConfig} from "remotion";
+import {AbsoluteFill,Img,interpolate,staticFile,useCurrentFrame,useVideoConfig} from "remotion";
 import type {SceneData} from "./timeline";
 import {Scene01Hook,Scene02Definition,Scene03Operator,Scene04Radio,Scene05Cpe,Scene06Devices,Scene07Benefits,Scene08Quality,Scene09Compare,Scene10Bridge,Scene11Promo,Scene12Packages,Scene13Cta} from "./scenes";
 
@@ -8,22 +8,6 @@ const artwork:Record<SceneData["visual"],React.FC>={
  hook:Scene01Hook,definition:Scene02Definition,operator:Scene03Operator,radio:Scene04Radio,
  cpe:Scene05Cpe,devices:Scene06Devices,benefits:Scene07Benefits,quality:Scene08Quality,
  compare:Scene09Compare,bridge:Scene10Bridge,promo:Scene11Promo,packages:Scene12Packages,cta:Scene13Cta
-};
-
-const copy:Record<SceneData["visual"],string>={
- hook:"Internet di rumah mau yang cepat, stabil, dan praktis?",
- definition:"FWA (Fixed Wireless Access) menghadirkan internet ke rumah melalui jaringan radio nirkabel.",
- operator:"Data internet dibawa melalui jaringan operator hingga mencapai base station atau BTS.",
- radio:"BTS memancarkan sinyal radio. CPE di rumah menangkap sinyal tersebut sebagai penghubung internet.",
- cpe:"CPE menerima koneksi radio dari operator, lalu menyediakan Wi-Fi atau meneruskan koneksi ke router.",
- devices:"Gunakan koneksi Wi-Fi atau LAN untuk bekerja, belajar online, streaming, dan video call.",
- benefits:"Tanpa penarikan kabel fiber sampai ke rumah. Alternatif praktis di area yang terjangkau jaringan FWA.",
- quality:"Kualitas FWA dipengaruhi cakupan, jarak dan kondisi sinyal, hambatan lingkungan, serta kapasitas jaringan.",
- compare:"FWA menggunakan sinyal radio. FTTH menggunakan kabel fiber optik hingga ke rumah. Pilih sesuai coverage dan kebutuhan.",
- bridge:"XL SATU menghadirkan pilihan konektivitas rumah melalui FWA maupun Fiber Optic sesuai ketersediaan jaringan.",
- promo:"Nikmati internet rumah XL SATU dengan biaya awal Rp0! Gratis biaya pemasangan dan gratis bulan pertama*.",
- packages:"Pilih paket XL SATU FWA atau FTTH sesuai kebutuhan dan ketersediaan jaringan di lokasi Anda.",
- cta:"Cek jaringan dan daftar sekarang melalui xlhomewifi.web.id atau WhatsApp 0878-1871-4683."
 };
 
 const Backdrop:React.FC<{index:number;frame:number}>=({index,frame})=>{
@@ -93,12 +77,12 @@ export const SceneVisual:React.FC<{scene:SceneData;index:number}>=({scene,index}
  const outro=Math.min(1,Math.max(0,(durationFrames-f)/16));
  const transitionOpacity=Math.min(intro,outro);
  const progress=f/Math.max(1,durationFrames);
- const zoom=1+0.065*Math.sin(Math.PI*progress)+0.012*Math.sin(f/19);
- const panX=Math.sin(progress*Math.PI*2+index*.6)*22;
- const panY=Math.cos(progress*Math.PI*2+index*.4)*16;
+ const zoom=1.035+0.075*(0.5-0.5*Math.cos(progress*Math.PI*2))+0.012*Math.sin(f/13);
+ const panX=Math.sin(progress*Math.PI*2+index*.6)*42;
+ const panY=Math.cos(progress*Math.PI*2+index*.4)*30;
  const isAd=index>=10;
  return <AbsoluteFill style={{fontFamily:"Arial Rounded MT Bold,Trebuchet MS,Arial,sans-serif",overflow:"hidden"}}>
-  <Backdrop/>
+  <Backdrop index={index} frame={f}/>
   <div style={{position:"absolute",inset:0,opacity:transitionOpacity,transform:"scale("+zoom+") translate("+panX+"px,"+panY+"px)",transformOrigin:"50% 50%"}}>
    <div style={{position:"absolute",top:390,left:0,right:0,height:1120}}>
     <Art/>
