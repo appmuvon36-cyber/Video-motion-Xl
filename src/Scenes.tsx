@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,interpolate,spring,useCurrentFrame,useVideoConfig} from "remotion";
+import {AbsoluteFill,Img,interpolate,spring,staticFile,useCurrentFrame,useVideoConfig} from "remotion";
 import type {SceneData} from "./timeline";
 import {Scene01Hook,Scene02Definition,Scene03Operator,Scene04Radio,Scene05Cpe,Scene06Devices,Scene07Benefits,Scene08Quality,Scene09Compare,Scene10Bridge,Scene11Promo,Scene12Packages,Scene13Cta} from "./scenes";
 
@@ -57,7 +57,7 @@ export const SceneVisual: React.FC<{scene:SceneData;index:number}> = ({scene,ind
       <Backdrop/>
       <div style={{position:"absolute",top:70,left:54,right:54,display:"flex",justifyContent:"space-between",alignItems:"center",opacity:interpolate(f,[0,12],[0,1],clamp)}}>
         <div style={{fontSize:21,fontWeight:900,letterSpacing:4,color:"#BDF6FF"}}>{isAd ? "XL SATU • XL HOME" : "FWA EXPLAINED"}</div>
-        <div style={{fontSize:20,fontWeight:800,color:"#FFFFFFAA"}}>{scene.id} / 13</div>
+        <div style={{display:"flex",alignItems:"center",gap:18}}><div style={{fontSize:20,fontWeight:800,color:"#FFFFFFAA"}}>{scene.id} / 13</div><Img src={staticFile("assets/xlhome_logo.webp")} style={{width:150,height:48,objectFit:"contain"}}/></div>
       </div>
 
       <div style={{position:"absolute",top:165,left:48,right:48,textAlign:"center",transform:"translateY(" + titleY + "px)",opacity:interpolate(f,[0,10],[0,1],clamp)}}>
