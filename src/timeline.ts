@@ -1,8 +1,4 @@
 export const FPS = 30;
-export const EDUCATION_SECONDS = scenes.slice(0,10).reduce((n,s)=>n+s.seconds,0);
-export const AD_SECONDS = scenes.slice(10).reduce((n,s)=>n+s.seconds,0);
-export const TOTAL_SECONDS = EDUCATION_SECONDS + AD_SECONDS;
-
 export type SceneData = {
   id: string; title: string; seconds: number; vo: string; labels: string[];
   visual: "hook"|"definition"|"operator"|"radio"|"cpe"|"devices"|"benefits"|"quality"|"compare"|"bridge"|"promo"|"packages"|"cta";
@@ -23,6 +19,10 @@ export const scenes: SceneData[] = [
  {id:"12",title:"Pilihan Paket",seconds:8.5,visual:"packages",labels:["XL SATU FWA","50 Mbps — Rp650.000 / 4 bulan","100 Mbps — Rp790.000 / 4 bulan","100 Mbps — Rp219.000 / bulan","XL SATU FTTH","250 Mbps — Rp229.000 / bulan","300 Mbps — Rp239.000 / bulan","400 Mbps — Rp299.000 / bulan"],vo:"Pilih FWA tanpa kabel fiber atau FTTH fiber optic, dengan pilihan paket sesuai kebutuhan."},
  {id:"13",title:"CTA & Kontak",seconds:14.366667,visual:"cta",labels:["CEK JARINGAN & DAFTAR SEKARANG!","www.xlhomewifi.web.id","WhatsApp: 0878-1871-4683","*Syarat dan ketentuan berlaku. Gratis bulan pertama mengikuti ketentuan program dan hasil verifikasi. Ketersediaan jaringan serta harga akhir dikonfirmasi sebelum aktivasi."],vo:"Cek jaringan dan daftar sekarang di xlhomewifi.web.id, atau WhatsApp 0878-1871-4683. XL SATU, satu solusi untuk rumahmu!"}
 ];
+
+export const EDUCATION_SECONDS = scenes.slice(0,10).reduce((n,s)=>n+s.seconds,0);
+export const AD_SECONDS = scenes.slice(10).reduce((n,s)=>n+s.seconds,0);
+export const TOTAL_SECONDS = EDUCATION_SECONDS + AD_SECONDS;
 
 export const starts = scenes.map((_, i) => scenes.slice(0,i).reduce((n,s)=>n+s.seconds*FPS,0));
 export const totalFrames = TOTAL_SECONDS * FPS;
