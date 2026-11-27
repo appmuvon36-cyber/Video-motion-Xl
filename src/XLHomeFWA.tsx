@@ -1,10 +1,10 @@
 import React from "react";
 import {AbsoluteFill,Audio,Sequence,staticFile} from "remotion";
-import {scenes,starts} from "./timeline";
+import {scenes,starts,sceneFrames} from "./timeline";
 import {SceneVisual} from "./Scenes";
 
 export const XLHomeFWA:React.FC=()=> <AbsoluteFill style={{background:"#0647B8"}}>
- {scenes.map((scene,i)=><Sequence key={scene.id} from={starts[i]} durationInFrames={scene.seconds*30}>
+ {scenes.map((scene,i)=><Sequence key={scene.id} from={starts[i]} durationInFrames={sceneFrames[i]}>
   <SceneVisual scene={scene} index={i}/>
   {i < 13 ? <Audio src={staticFile(`audio/voiceover/${String(i+1).padStart(2,"0")}-${[
     "opening","pengertian-fwa","jaringan-bts","sinyal-ke-rumah","perangkat-cpe",
