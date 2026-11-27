@@ -24,5 +24,8 @@ export const EDUCATION_SECONDS = scenes.slice(0,10).reduce((n,s)=>n+s.seconds,0)
 export const AD_SECONDS = scenes.slice(10).reduce((n,s)=>n+s.seconds,0);
 export const TOTAL_SECONDS = EDUCATION_SECONDS + AD_SECONDS;
 
-export const starts = scenes.map((_, i) => scenes.slice(0,i).reduce((n,s)=>n+s.seconds*FPS,0));
-export const totalFrames = TOTAL_SECONDS * FPS;
+// Convert every scene duration to an integer frame count once. All timeline
+// positions and composition durations are derived from these same integers.
+export const sceneFrames = scenes.map((scene) => Math.round(scene.seconds * FPS));
+export const starts = sceneFrames.map((_, i) => sceneFrames.slice(0, i).reduce((sum, frames) => sum + frames, 0));
+export const totalFrames = sceneFrames.reduce((sum, frames) => sum + frames, 0);
