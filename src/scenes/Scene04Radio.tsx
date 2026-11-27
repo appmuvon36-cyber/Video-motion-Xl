@@ -1,0 +1,2 @@
+import React from "react";import {useCurrentFrame} from "remotion";import {Stage,Tower,House,Signal,C} from "./shared";
+export const Scene04Radio:React.FC=()=>{const f=useCurrentFrame();return <Stage><Tower x={220} y={260} s={.7}/><House x={690} y={310} s={.78}/><Signal x={520} y={270} f={f}/><circle cx={530+Math.sin(f/7)*18} cy={190+Math.cos(f/8)*24} r="19" fill={C.yellow}/><rect x="390" y="575" width="300" height="70" rx="22" fill="#FFFFFFE8"/><text x="540" y="620" textAnchor="middle" fontSize="28" fontWeight="900" fill={C.blue}>RADIO LINK → CPE</text></Stage>};
