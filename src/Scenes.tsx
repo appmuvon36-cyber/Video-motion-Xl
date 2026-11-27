@@ -88,7 +88,8 @@ export const SceneVisual:React.FC<{scene:SceneData;index:number}>=({scene,index}
     <Art/>
    </div>
   </div>
-  <div style={{position:"absolute",top:28,left:0,right:0,display:"flex",justifyContent:"center",opacity:.98}}><Img src={staticFile("assets/xlhome_logo.webp")} style={{width:220,height:78,objectFit:"contain",filter:"drop-shadow(0 3px 5px rgba(0,25,80,.28))"}}/></div>\n  <VoiceCaption text={scene.vo} frame={f} duration={scene.seconds} fps={fps}/>
+  <div style={{position:"absolute",top:28,left:0,right:0,display:"flex",justifyContent:"center",opacity:.98}}><Img src={staticFile("assets/xlhome_logo.webp")} style={{width:220,height:78,objectFit:"contain",filter:"drop-shadow(0 3px 5px rgba(0,25,80,.28))"}}/></div>
+  <VoiceCaption text={scene.vo} frame={f} duration={scene.seconds} fps={fps}/>
   {isAd&&<div style={{position:"absolute",top:1810,left:0,right:0,textAlign:"center",fontSize:16,fontWeight:800,color:"#FFFFFF",textShadow:"0 2px 4px #05245C"}}>*Syarat dan ketentuan berlaku</div>}
   <div style={{position:"absolute",bottom:54,left:60,right:60,height:7,borderRadius:12,background:"#FFFFFF70",overflow:"hidden"}}>
    <div style={{height:"100%",width:Math.min(100,progress*100)+"%",background:"#FFD629",borderRadius:12}}/>
