@@ -55,7 +55,7 @@ export const LabelPill: React.FC<{children:React.ReactNode;yellow?:boolean}> = (
 
 export const Logo = ({width = 360}: {width?: number}) => (
   <Img
-    src={staticFile("assets/xlhome-logo.png")}
+    src={staticFile("assets/xlhome_logo.webp")}
     style={{width, height: "auto", objectFit: "contain"}}
   />
 );

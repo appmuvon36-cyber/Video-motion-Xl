@@ -1,53 +1,51 @@
 1
-00:00:00,000 --> 00:00:13,000
-Pernah membayangkan punya internet rumah tanpa harus menarik kabel fiber optik sampai ke dalam rumah?
-Teknologi ini memang ada. Namanya FWA, atau Fixed Wireless Access.
+00:00:00,000 --> 00:00:15,833
+Pernah membayangkan punya internet rumah tanpa harus menarik kabel fiber optik sampai ke dalam rumah? Teknologi ini memang ada. Namanya FWA, atau Fixed Wireless Access.
 
 2
-00:00:13,000 --> 00:00:34,000
-FWA adalah singkatan dari Fixed Wireless Access.
-Sederhananya, FWA menghadirkan akses internet ke lokasi tetap, seperti rumah atau tempat usaha, melalui jaringan radio nirkabel.
+00:00:15,833 --> 00:00:37,900
+FWA adalah singkatan dari Fixed Wireless Access. Sederhananya, FWA menghadirkan akses internet ke lokasi tetap, seperti rumah atau tempat usaha, melalui jaringan radio nirkabel.
 
 3
-00:00:34,000 --> 00:00:55,000
-Semuanya dimulai dari jaringan operator. Data internet dibawa melalui infrastruktur jaringan hingga mencapai base station atau BTS.
+00:00:37,900 --> 00:00:57,000
+Semuanya dimulai dari jaringan operator. Data internet dibawa melalui infrastruktur jaringan hingga mencapai base station atau BTS. Dari titik inilah koneksi radio dipancarkan dan dapat diterima oleh perangkat FWA yang berada dalam jangkauan layanan.
 
 4
-00:00:55,000 --> 00:01:20,000
-Ketika rumah berada dalam area layanan dan kondisi sinyal mendukung, perangkat penerima FWA di rumah akan menangkap sinyal radio dari jaringan operator.
+00:00:57,000 --> 00:01:19,767
+Ketika rumah berada dalam area layanan dan kondisi sinyal mendukung, perangkat penerima FWA di rumah akan menangkap sinyal radio dari jaringan operator. Perangkat ini biasa disebut CPE, atau Customer Premises Equipment.
 
 5
-00:01:20,000 --> 00:01:42,000
-CPE dirancang untuk menerima koneksi dari jaringan radio operator. Bergantung pada jenis perangkatnya, CPE dapat sekaligus menyediakan fungsi router dan Wi-Fi.
+00:01:19,767 --> 00:01:39,333
+CPE dirancang untuk menerima koneksi dari jaringan radio operator. Bergantung pada jenis perangkatnya, CPE dapat sekaligus menyediakan fungsi router dan Wi-Fi, atau meneruskan koneksi ke router terpisah.
 
 6
-00:01:42,000 --> 00:02:02,000
-Setelah koneksi tersedia, perangkat di rumah dapat terhubung melalui Wi-Fi atau kabel LAN, sesuai kemampuan perangkat.
+00:01:39,333 --> 00:01:57,800
+Setelah koneksi tersedia, perangkat di rumah dapat terhubung melalui Wi-Fi atau kabel LAN, sesuai kemampuan perangkat. Keluarga bisa menggunakannya untuk bekerja, belajar online, menonton streaming, melakukan video call, dan berbagai aktivitas digital lainnya.
 
 7
-00:02:02,000 --> 00:02:22,000
+00:01:57,800 --> 00:02:18,100
 Salah satu keunggulan FWA adalah koneksi menuju rumah menggunakan jaringan nirkabel, sehingga tidak memerlukan penarikan kabel fiber optik sampai ke lokasi pelanggan.
 
 8
-00:02:22,000 --> 00:02:42,000
-Kualitas koneksi FWA dapat dipengaruhi cakupan jaringan, kondisi sinyal, hambatan bangunan, dan kapasitas jaringan.
+00:02:18,100 --> 00:02:40,933
+Namun, kualitas koneksi FWA dapat dipengaruhi beberapa faktor. Di antaranya cakupan jaringan, jarak dan kondisi sinyal, hambatan bangunan atau lingkungan, serta kapasitas jaringan pada waktu penggunaan.
 
 9
-00:02:42,000 --> 00:03:02,000
-FWA menghubungkan jaringan operator ke rumah melalui sinyal radio. Sementara FTTH menggunakan kabel fiber optik hingga ke rumah pelanggan.
+00:02:40,933 --> 00:03:02,333
+Jadi, apa perbedaan FWA dan FTTH? FWA menghubungkan jaringan operator ke rumah melalui sinyal radio. Sementara FTTH menggunakan kabel fiber optik hingga ke rumah pelanggan.
 
 10
-00:03:02,000 --> 00:03:10,000
+00:03:02,333 --> 00:03:10,233
 Kenali pilihan konektivitas rumah melalui XL SATU, dengan layanan FWA dan Fiber Optic sesuai ketersediaan jaringan.
 
 11
-00:03:10,000 --> 00:03:15,000
+00:03:10,233 --> 00:03:14,600
 Nikmati internet rumah XL SATU dengan biaya awal nol rupiah!
 
 12
-00:03:15,000 --> 00:03:22,000
+00:03:14,600 --> 00:03:22,000
 Pilih FWA tanpa kabel fiber atau FTTH fiber optic, dengan pilihan paket sesuai kebutuhan.
 
 13
-00:03:22,000 --> 00:03:30,000
+00:03:22,000 --> 00:03:35,267
 Cek jaringan dan daftar sekarang di xlhomewifi.web.id, atau WhatsApp 0878-1871-4683. XL SATU, satu solusi untuk rumahmu!
