@@ -44,34 +44,55 @@ const Backdrop:React.FC=()=>{
  </AbsoluteFill>;
 };
 
+const splitCaption=(text:string):string[]=>{
+ const sentences=text.match(/[^.!?]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean)||[text];
+ const chunks:string[]=[];let current="";
+ for(const sentence of sentences){
+  if((current+" "+sentence).trim().length>76&&current){chunks.push(current);current=sentence;}
+  else current=(current+" "+sentence).trim();
+ }
+ if(current)chunks.push(current);
+ return chunks;
+};
+
+const VoiceCaption:React.FC<{text:string;frame:number;duration:number;fps:number}>=({text,frame,duration,fps})=>{
+ const chunks=splitCaption(text);
+ const weights=chunks.map(t=>Math.max(1,t.length));
+ const total=weights.reduce((a,b)=>a+b,0);
+ let acc=0;
+ const segments=chunks.map((caption,i)=>{const from=acc/total*duration;acc+=weights[i];return {caption,from,to:acc/total*duration};});
+ const active=segments.find(s=>frame>=s.from*fps&&frame<s.to*fps);
+ if(!active)return null;
+ const local=frame-active.from*fps,span=(active.to-active.from)*fps;
+ const opacity=Math.min(1,local/5,(span-local)/5);
+ return <div style={{position:"absolute",left:68,right:68,bottom:172,display:"flex",justifyContent:"center",opacity:Math.max(0,opacity),transform:"translateY("+(local<6?interpolate(local,[0,6],[12,0],clamp):0)+"px)"}}>
+  <div style={{maxWidth:920,padding:"15px 25px",borderRadius:18,background:"rgba(3,24,70,.88)",border:"2px solid rgba(255,255,255,.9)",boxShadow:"0 6px 22px rgba(0,0,0,.3)",color:"#FFFFFF",fontSize:31,fontWeight:850,lineHeight:1.22,textAlign:"center",textShadow:"0 2px 3px #00143D"}}>{active.caption}</div>
+ </div>;
+};
+
 export const SceneVisual:React.FC<{scene:SceneData;index:number}>=({scene,index})=>{
  const f=useCurrentFrame(),{fps}=useVideoConfig();
- const enter=spring({frame:f,fps,config:{damping:17,stiffness:105}});
- const rise=interpolate(enter,[0,1],[55,0]);
+ const durationFrames=Math.ceil(scene.seconds*fps);
  const Art=artwork[scene.visual];
+ const intro=Math.min(1,f/16);
+ const outro=Math.min(1,Math.max(0,(durationFrames-f)/16));
+ const transitionOpacity=Math.min(intro,outro);
+ const progress=f/Math.max(1,durationFrames);
+ const zoom=1+0.065*Math.sin(Math.PI*progress)+0.012*Math.sin(f/19);
+ const panX=Math.sin(progress*Math.PI*2+index*.6)*22;
+ const panY=Math.cos(progress*Math.PI*2+index*.4)*16;
  const isAd=index>=10;
- const chips=scene.labels.slice(0,index===11?4:3);
- return <AbsoluteFill style={{fontFamily:"Inter,Arial,sans-serif",color:"#05245C"}}>
+ return <AbsoluteFill style={{fontFamily:"Inter,Arial,sans-serif",overflow:"hidden"}}>
   <Backdrop/>
-  <div style={{position:"absolute",top:48,left:0,right:0,display:"flex",justifyContent:"center",alignItems:"center",opacity:interpolate(f,[0,12],[0,1],clamp)}}>
-   <Img src={staticFile("assets/xlhome_logo.webp")} style={{width:300,height:112,objectFit:"contain"}}/>
+  <div style={{position:"absolute",inset:0,opacity:transitionOpacity,transform:"scale("+zoom+") translate("+panX+"px,"+panY+"px)",transformOrigin:"50% 50%"}}>
+   <div style={{position:"absolute",top:390,left:0,right:0,height:1120}}>
+    <Art/>
+   </div>
   </div>
-  <div style={{position:"absolute",top:170,left:48,right:48,display:"flex",alignItems:"center",justifyContent:"center",transform:`translateY(${rise}px)`,opacity:interpolate(f,[0,10],[0,1],clamp)}}>
-   <div style={{position:"absolute",left:0,top:-5,borderRadius:24,padding:"12px 20px",background:"#05245C",color:"#FFFFFF",fontSize:24,fontWeight:950,boxShadow:"0 7px 0 #03184655"}}>SCENE {scene.id}</div>
-   <div style={{width:"100%",marginLeft:118,borderRadius:28,padding:"18px 24px",background:"linear-gradient(110deg,#0647B8,#0879E8)",border:"4px solid #FFFFFF",boxShadow:"0 12px 0 #05245C35",textAlign:"center",color:"#FFFFFF",fontSize:42,fontWeight:950,lineHeight:1.08,textShadow:"0 3px 3px #05245C55"}}>{scene.title}</div>
+  <VoiceCaption text={scene.vo} frame={f} duration={scene.seconds} fps={fps}/>
+  {isAd&&<div style={{position:"absolute",top:1810,left:0,right:0,textAlign:"center",fontSize:16,fontWeight:800,color:"#FFFFFF",textShadow:"0 2px 4px #05245C"}}>*Syarat dan ketentuan berlaku</div>}
+  <div style={{position:"absolute",bottom:54,left:60,right:60,height:7,borderRadius:12,background:"#FFFFFF70",overflow:"hidden"}}>
+   <div style={{height:"100%",width:Math.min(100,progress*100)+"%",background:"#FFD629",borderRadius:12}}/>
   </div>
-  <div style={{position:"absolute",top:330,left:65,right:65,opacity:interpolate(f,[4,18],[0,1],clamp),transform:`translateY(${interpolate(enter,[0,1],[24,0])}px)`}}>
-   <div style={{background:"rgba(255,255,255,.94)",border:"4px solid #FFFFFF",borderRadius:28,padding:"22px 30px",boxShadow:"0 10px 24px #05245C30",textAlign:"center",fontSize:30,fontWeight:800,lineHeight:1.24,color:"#082B68"}}>{copy[scene.visual]}</div>
-  </div>
-  <div style={{position:"absolute",top:600,left:0,right:0,height:1000,transform:`scale(${1+Math.sin(f/48)*.012})`}}>
-   <Art/>
-  </div>
-  <div style={{position:"absolute",left:52,right:52,bottom:145,display:"flex",justifyContent:"center",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-   {chips.map((label,i)=><div key={i} style={{maxWidth:"100%",padding:"12px 19px",borderRadius:30,background:i===0?"#FFD629":"rgba(255,255,255,.94)",border:"3px solid #FFFFFF",color:"#05245C",fontSize:21,fontWeight:900,textAlign:"center",boxShadow:"0 5px 0 #05245C22",opacity:interpolate(f,[i*5,i*5+12],[0,1],clamp),transform:`translateY(${interpolate(f,[i*5,i*5+15],[22,0],clamp)}px)`}}>{label}</div>)}
-  </div>
-  <div style={{position:"absolute",bottom:54,left:60,right:60,height:8,borderRadius:12,background:"#FFFFFF88",overflow:"hidden"}}>
-   <div style={{height:"100%",width:interpolate(f,[0,Math.max(1,scene.seconds*fps)],[0,100],clamp)+"%",background:"#FFD629",borderRadius:12}}/>
-  </div>
-  {isAd&&<div style={{position:"absolute",top:1840,right:72,fontSize:17,fontWeight:800,color:"#FFFFFF",textShadow:"0 2px 4px #05245C"}}>*Syarat dan ketentuan berlaku</div>}
  </AbsoluteFill>;
 };
