@@ -1,0 +1,69 @@
+{
+  "provider": "HeyGen",
+  "videoId": "438b347d30c0433bb065012511f6cacc",
+  "master": {
+    "durationSeconds": 30.667,
+    "width": 768,
+    "height": 1344,
+    "fps": 24,
+    "codec": "h264",
+    "audio": "aac"
+  },
+  "delivery": {
+    "provider": "Cloudinary",
+    "cloudName": "oiqyjqeg",
+    "publicId": "network-knowledge/ep01/network-knowledge/ep01/heygen-master-marked",
+    "crop": {
+      "x": 24,
+      "y": 0,
+      "width": 720,
+      "height": 1280,
+      "reason": "Bottom 64px trimmed to crop watermark area; center 9:16 crop"
+    },
+    "remotionMuted": true
+  },
+  "shots": [
+    {
+      "id": "shot-01",
+      "scene": "01",
+      "start": 0,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "id": "shot-02",
+      "scene": "02",
+      "start": 5,
+      "duration": 5.333,
+      "frames": 160
+    },
+    {
+      "id": "shot-03",
+      "scene": "03",
+      "start": 10.333,
+      "duration": 4.667,
+      "frames": 140
+    },
+    {
+      "id": "shot-04",
+      "scene": "04",
+      "start": 15,
+      "duration": 3.167,
+      "frames": 95
+    },
+    {
+      "id": "shot-05",
+      "scene": "05",
+      "start": 18.167,
+      "duration": 4.833,
+      "frames": 145
+    },
+    {
+      "id": "shot-06",
+      "scene": "08",
+      "start": 23,
+      "duration": 7.667,
+      "frames": 230
+    }
+  ]
+}
