@@ -65,7 +65,7 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
  const progress=Math.min(1,Math.max(0,f/duration));
  return <AbsoluteFill style={{background:"#031334",fontFamily:"Inter,Arial,sans-serif",overflow:"hidden",opacity:sceneOpacity,transform:`scale(${sceneScale})`}}>
   {footageActive&&footage
-   ? <OffthreadVideo src={footage.src} muted startFrom={0} endAt={footage.durationInFrames} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",opacity:footageOpacity,transform:"translateY(-4%) scale(1.24)",transformOrigin:"50% 50%"}}/>
+   ? <OffthreadVideo src={footage.src} muted startFrom={0} endAt={footage.durationInFrames} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",opacity:footageOpacity,transform:"translateY(0%) scale(1.9)",transformOrigin:"50% 50%"}}/>
    : null}
   <AbsoluteFill style={{opacity:footage?transitionToMotion:1}}>
    <SceneMotionLayer scene={scene.visual} phase={phase} phaseProgress={phaseProgress}/>
