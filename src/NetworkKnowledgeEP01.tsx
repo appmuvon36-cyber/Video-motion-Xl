@@ -57,9 +57,6 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
  const active=lines.map(text=>{const from=acc/total*duration;acc+=text.length;return{text,from,to:acc/total*duration};}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};
  const phase=Math.min(4,Math.floor(f/Math.max(1,duration/5)));
  const phaseProgress=(f-phase*(duration/5))/(duration/5);
- const edge=Math.min(TRANSITION_FRAMES,duration/3);
- const sceneOpacity=interpolate(f,[0,edge,duration-edge,duration],[0,1,1,0],clamp);
- const sceneScale=interpolate(f,[0,edge,duration-edge,duration],[1.045,1,1,1.025],clamp);
  const captionIn=interpolate(f,[0,8],[0,1],clamp);
  const captionSize=active.text.length>54?25:29;
  const progress=Math.min(1,Math.max(0,f/duration));
