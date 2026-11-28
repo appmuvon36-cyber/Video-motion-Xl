@@ -16,6 +16,8 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
  const f=useCurrentFrame();
  const footage=heygenFootageByScene[scene.id];
  const footageActive=!!footage&&f<footage.durationInFrames;
+ const transitionToMotion=footage?interpolate(f,[Math.max(0,footage.durationInFrames-18),footage.durationInFrames],[0,1],clamp):1;
+ const footageOpacity=footage?1-transitionToMotion:0;
  const lines=splitCaption(scene.vo);const total=Math.max(1,lines.reduce((a,x)=>a+x.length,0));let acc=0;
  const active=lines.map(text=>{const from=acc/total*duration;acc+=text.length;return{text,from,to:acc/total*duration};}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};
  const phase=Math.min(4,Math.floor(f/Math.max(1,duration/5)));
@@ -27,9 +29,12 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
  const captionSize=active.text.length>54?25:29;
  const progress=Math.min(1,Math.max(0,f/duration));
  return <AbsoluteFill style={{background:"#031334",fontFamily:"Inter,Arial,sans-serif",overflow:"hidden",opacity:sceneOpacity,transform:`scale(${sceneScale})`}}>
-  {footageActive
-   ? <OffthreadVideo src={footage!.src} muted startFrom={0} endAt={footage!.durationInFrames} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}}/>
-   : <SceneMotionLayer scene={scene.visual} phase={phase} phaseProgress={phaseProgress}/>}
+  {footageActive&&footage
+   ? <OffthreadVideo src={footage.src} muted startFrom={0} endAt={footage.durationInFrames} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",opacity:footageOpacity,transform:"translateY(-4%) scale(1.24)",transformOrigin:"50% 50%"}}/>
+   : null}
+  <AbsoluteFill style={{opacity:footage?transitionToMotion:1}}>
+   <SceneMotionLayer scene={scene.visual} phase={phase} phaseProgress={phaseProgress}/>
+  </AbsoluteFill>
   <AbsoluteFill style={{background:"linear-gradient(180deg,rgba(2,12,35,.48) 0%,rgba(2,12,35,0) 24%,rgba(2,12,35,0) 58%,rgba(2,12,35,.62) 100%)",pointerEvents:"none"}}/>
   <div style={{position:"absolute",top:72,left:66,right:66,display:"flex",alignItems:"center",justifyContent:"space-between",zIndex:20}}>
    <div style={{padding:"12px 20px",borderRadius:999,background:"rgba(4,22,58,.62)",border:"1px solid rgba(131,232,255,.58)",color:"#DFFBFF",fontSize:22,fontWeight:800,letterSpacing:2,backdropFilter:"blur(12px)"}}>NETWORK KNOWLEDGE</div>
