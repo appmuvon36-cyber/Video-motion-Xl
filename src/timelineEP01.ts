@@ -1,5 +1,4 @@
 export const FPS = 30;
-export const TRANSITION_FRAMES = 18; // 0.6s cinematic overlap between scenes
 export type SceneData = {
  id: string; title: string; seconds: number; durationFrames: number;
  vo: string; visual: number; audio: string; audioDurationSeconds: number;
@@ -18,9 +17,9 @@ export const scenes: SceneData[] = [
  {id:"09",title:"XL HOME — Internet untuk Rumah",seconds:28.761,durationFrames:863,visual:9,audio:"scene-09.mp3",audioDurationSeconds:28.761,vo:"Kenali pilihan internet rumah dari XL HOME. Tersedia pilihan layanan sesuai ketersediaan jaringan dan kebutuhan Anda, mulai dari teknologi fiber optic hingga Fixed Wireless Access. Nikmati promo biaya awal nol rupiah, gratis biaya pemasangan, dan gratis langganan bulan pertama. Syarat dan ketentuan berlaku. Ingin tahu layanan yang tersedia di lokasi Anda? Kunjungi www dot xlhomewifi dot web dot id, atau hubungi 0878 1871 4683. Cek jaringan dan daftar sekarang! XL HOME. Teman konektivitas untuk aktivitas digital di rumah."}
 ];
 export const sceneFrames = scenes.map(s => s.durationFrames);
-// Each adjacent scene overlaps by TRANSITION_FRAMES for a true cross-dissolve.
+// Sequential scene timing prevents overlapping compositions and stacked transitions.
 export const starts = sceneFrames.map((_, i) =>
- sceneFrames.slice(0, i).reduce((a, b) => a + b, 0) - i * TRANSITION_FRAMES
+ sceneFrames.slice(0, i).reduce((a, b) => a + b, 0)
 );
-export const totalFrames = sceneFrames.reduce((a, b) => a + b, 0) - TRANSITION_FRAMES * (scenes.length - 1);
+export const totalFrames = sceneFrames.reduce((a, b) => a + b, 0);
 export const TOTAL_SECONDS = totalFrames / FPS;
