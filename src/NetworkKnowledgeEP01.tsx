@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame,useVideoConfig,interpolate} from "remotion";
+import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame,interpolate} from "remotion";
 import {scenes,starts,sceneFrames} from "./timelineEP01";
 import {SceneMotionLayer} from "./scenes/SceneMotionLayer";
 
@@ -7,15 +7,11 @@ type Props = {voiceOverEnabled?: boolean};
 const splitCaption=(text:string)=>{const sentences=text.match(/[^.!?]+[.!?]?/g)?.map(x=>x.trim()).filter(Boolean)||[text];const out:string[]=[];let current="";for(const sentence of sentences){if((current+" "+sentence).trim().length>58&&current){out.push(current);current=sentence;}else current=(current+" "+sentence).trim();}if(current)out.push(current);return out;};
 
 const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;voiceOverEnabled:boolean}>=({scene,index,duration,voiceOverEnabled})=>{
- const f=useCurrentFrame();const {fps}=useVideoConfig();
+ const f=useCurrentFrame();
  const lines=splitCaption(scene.vo);const total=lines.reduce((a,x)=>a+x.length,0);let acc=0;
  const active=lines.map(text=>{const from=acc/total*duration;acc+=text.length;return{text,from,to:acc/total*duration};}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};
  const phase=Math.min(4,Math.floor(f/Math.max(1,duration/5)));
  const phaseProgress=(f-phase*(duration/5))/(duration/5);
- const zoom=interpolate(phaseProgress,[0,.5,1],[1.02,1.11,1.035]);
- const panX=Math.sin(f/27+index)*20;const panY=Math.cos(f/31+index*.5)*13;
- const wipe=interpolate(f,[0,22],[1120,-520],{extrapolateRight:"clamp"});
- const intro=interpolate(f,[0,16],[0,1],{extrapolateRight:"clamp"});
  const captionIn=interpolate(f,[0,10],[0,1],{extrapolateRight:"clamp"});
  const captionOut=interpolate(f,[duration-10,duration],[1,0],{extrapolateLeft:"clamp"});
  const captionSize=active.text.length>48?24:27;
