@@ -13,12 +13,13 @@ const PackageRow:React.FC<PackageRowProps>=({y,speed,price,period,f,index,accent
 
 export const Scene12Packages:React.FC=()=>{
  const f=useCurrentFrame();
- // Official price mapping from the supplied XL HOME campaign artwork.
- // FWA: 50/100 Mbps, each price covers 4 months.
- const fwa=[\n  {speed:"50 Mbps",price:"Rp650.000",period:"/ 4 bulan"},\n  {speed:"100 Mbps",price:"Rp790.000",period:"/ 4 bulan"},\n  {speed:"100 Mbps",price:"Rp219.000",period:"/ bulan"}\n ];
- // FTTH: all four speeds are monthly prices. Rp219.000 belongs ONLY to FTTH 100 Mbps.
+ // Mapping follows the user's latest official campaign artwork exactly.
+ const fwa=[
+  {speed:"50 Mbps",price:"Rp650.000",period:"/ 4 bulan"},
+  {speed:"100 Mbps",price:"Rp790.000",period:"/ 4 bulan"},
+  {speed:"100 Mbps",price:"Rp219.000",period:"/ bulan"}
+ ];
  const ftth=[
-  {speed:"100 Mbps",price:"Rp219.000"},
   {speed:"250 Mbps",price:"Rp229.000"},
   {speed:"300 Mbps",price:"Rp239.000"},
   {speed:"400 Mbps",price:"Rp299.000"}
@@ -31,10 +32,9 @@ export const Scene12Packages:React.FC=()=>{
    <text x="227" y="48" fill="#FFFFFF" fontSize="42" fontWeight="1000" textAnchor="middle">XL SATU FWA</text>
    <text x="227" y="82" fill="#BDF6FF" fontSize="22" fontWeight="900" textAnchor="middle">TANPA KABEL • FIXED WIRELESS</text>
    <g transform="translate(26 122)">{fwa.map((v,i)=><PackageRow key={v.speed+"-"+v.price} y={i*112} speed={v.speed} price={v.price} period={v.period} f={f} index={i} accent="#42DFFF"/>)}</g>
-   <rect x="34" y="420" width="387" height="150" rx="24" fill="#D6F5FF"/>
-   <text x="227" y="462" fill="#0647B8" fontSize="27" fontWeight="1000" textAnchor="middle">PAKET FWA</text>
-   <text x="227" y="500" fill="#274A70" fontSize="22" fontWeight="850" textAnchor="middle">50 Mbps • Rp650.000 / 4 bulan</text>
-   <text x="227" y="535" fill="#274A70" fontSize="22" fontWeight="850" textAnchor="middle">100 Mbps • Rp790.000 / 4 bulan</text>
+   <rect x="34" y="485" width="387" height="85" rx="22" fill="#D6F5FF"/>
+   <text x="227" y="520" fill="#0647B8" fontSize="24" fontWeight="1000" textAnchor="middle">3 PILIHAN PAKET FWA</text>
+   <text x="227" y="550" fill="#274A70" fontSize="19" fontWeight="850" textAnchor="middle">Termasuk opsi bulanan Rp219.000</text>
   </g>
   <g transform={`translate(570 ${88+Math.sin(f/20+1)*2})`}>
    <rect width="455" height="620" rx="34" fill="#F3F5FF" stroke="#FFD629" strokeWidth="9"/>
@@ -42,9 +42,9 @@ export const Scene12Packages:React.FC=()=>{
    <text x="227" y="48" fill="#FFFFFF" fontSize="42" fontWeight="1000" textAnchor="middle">XL SATU FTTH</text>
    <text x="227" y="82" fill="#FFE98A" fontSize="22" fontWeight="900" textAnchor="middle">FIBER OPTIC • FIBER TO THE HOME</text>
    <g transform="translate(26 155)">{ftth.map((v,i)=><PackageRow key={v.speed} y={i*125} speed={v.speed} price={v.price} period="/ bulan" f={f} index={i+3} accent="#C6CFFF"/>)}</g>
-   <rect x="34" y="565" width="387" height="35" rx="16" fill="#E4E8FF"/>
-   <text x="227" y="590" fill="#34217F" fontSize="21" fontWeight="1000" textAnchor="middle">SELURUH HARGA FTTH PER BULAN</text>
+   <rect x="34" y="510" width="387" height="78" rx="22" fill="#E4E8FF"/>
+   <text x="227" y="557" fill="#34217F" fontSize="23" fontWeight="1000" textAnchor="middle">3 PAKET • HARGA PER BULAN</text>
   </g>
-  <text x="540" y="750" fill={C.white} fontSize="22" fontWeight="950" textAnchor="middle">FWA DAN FTTH MEMILIKI DAFTAR HARGA TERPISAH</text>
+  <text x="540" y="750" fill={C.white} fontSize="22" fontWeight="950" textAnchor="middle">PAKET FWA DAN FTTH DITAMPILKAN TERPISAH</text>
  </Stage>;
 };
