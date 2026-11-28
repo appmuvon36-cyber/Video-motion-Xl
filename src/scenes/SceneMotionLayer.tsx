@@ -1,55 +1,148 @@
 import React from "react";
-import {useCurrentFrame, interpolate} from "remotion";
+import {interpolate, useCurrentFrame} from "remotion";
 
 type Props={scene:number;phase:number;phaseProgress:number};
 const clamp={extrapolateLeft:"clamp" as const,extrapolateRight:"clamp" as const};
-const Person:React.FC<{x:number;y:number;color?:string;scale?:number;wave?:boolean}> = ({x,y,color="#FFD84A",scale=1,wave=false})=><g transform={`translate(${x} ${y}) scale(${scale})`} stroke="#08295C" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"><circle cx="0" cy="-112" r="42" fill="#F2C49A"/><path d="M-37 -140 Q-10 -190 38 -145 L35 -116 Q0 -138 -37 -120Z" fill="#183C68" stroke="none"/><path d="M-28 -65 Q0 -82 30 -65 L45 45 L-42 45Z" fill={color}/><path d="M-25 42 L-52 120 M28 42 L55 120 M-30 -45 L-88 28 M30 -45 L${wave?85:78} ${wave?-105:25}" fill="none" stroke="#F2C49A" strokeWidth="22"/></g>;
-const Building:React.FC<{x:number;y:number;h:number;w?:number}> = ({x,y,h,w=100})=><g><rect x={x} y={y-h} width={w} height={h} rx="12" fill="#0B4F91" stroke="#78E9FF" strokeWidth="6"/>{Array.from({length:Math.max(2,Math.floor(h/55))}).map((_,i)=><g key={i}><rect x={x+18} y={y-h+24+i*48} width="18" height="24" rx="4" fill="#FFD84A"/><rect x={x+58} y={y-h+24+i*48} width="18" height="24" rx="4" fill="#A5F4FF"/></g>)}</g>;
-const Router:React.FC<{x:number;y:number}> = ({x,y})=><g transform={`translate(${x} ${y})`}><path d="M-38 -10 L-48 -100 M38 -10 L48 -100" stroke="#D9FBFF" strokeWidth="9" strokeLinecap="round"/><rect x="-75" y="-18" width="150" height="100" rx="24" fill="#DDFBFF" stroke="#55D9F5" strokeWidth="7"/><path d="M-34 20 Q0 -18 34 20 M-22 36 Q0 12 22 36" fill="none" stroke="#1467A9" strokeWidth="8" strokeLinecap="round"/><circle cx="0" cy="62" r="6" fill="#FFD84A"/></g>;
-const Fiber:React.FC<{x:number;y:number;w?:number;angle?:number}> = ({x,y,w=640,angle=0})=><g transform={`translate(${x} ${y}) rotate(${angle})`}><rect x={-w/2} y="-58" width={w} height="116" rx="58" fill="#123F7D" stroke="#8DEEFF" strokeWidth="8"/><path d={`M${-w/2+45} 0 H${w/2-45}`} stroke="#FFD84A" strokeWidth="18" strokeDasharray="18 24"/><path d={`M${-w/2+45} 0 H${w/2-45}`} stroke="#FFFFFF" strokeWidth="5" strokeDasharray="5 30"/></g>;
-const Card:React.FC<{x:number;y:number;title:string;sub:string}> = ({x,y,title,sub})=><g><rect x={x-205} y={y-74} width="410" height="148" rx="28" fill="#F5FEFF" stroke="#49DDF8" strokeWidth="7"/><text x={x} y={y-10} textAnchor="middle" fill="#09285A" fontSize="32" fontWeight="900">{title}</text><text x={x} y={y+34} textAnchor="middle" fill="#1766A5" fontSize="22" fontWeight="700">{sub}</text></g>;
-const Pulse:React.FC<{x:number;y:number;r?:number}> = ({x,y,r=22})=><g><circle cx={x} cy={y} r={r*2.1} fill="#37DDF8" opacity=".18"/><circle cx={x} cy={y} r={r} fill="#FFFFFF" stroke="#5CEBFF" strokeWidth="7"/></g>;
-
-const BeatVisual:React.FC<{scene:number;phase:number;f:number}> = ({scene,phase,f})=>{
- const d=f*5;
- const commonLine=<path d={`M110 1120 Q340 930 540 1110 T970 1060`} fill="none" stroke="#45DFF9" strokeWidth="12" strokeDasharray="24 20" strokeDashoffset={-d}/>;
- switch(scene){
- case 1:
-  return phase===0?<><Person x={310} y={1080} scale={1.3}/><g transform="translate(710 820) rotate(-10)"><rect x="-65" y="-120" width="130" height="240" rx="25" fill="#102D60" stroke="#D8FBFF" strokeWidth="9"/><rect x="-48" y="-95" width="96" height="175" rx="10" fill="#43D8F4"/></g><Card x={710} y={1190} title="FOTO • VIDEO • PESAN" sub="Konten digital dibuat"/><Pulse x={530+(f*9)%300} y={760}/></>:phase===1?<><g transform="translate(540 900)"><rect x="-175" y="-130" width="350" height="260" rx="36" fill="#0C4B8D" stroke="#79EFFF" strokeWidth="8"/>{[0,1,2,3,4,5].map(i=><rect key={i} x={-125+(i%3)*90} y={-75+Math.floor(i/3)*105} width="62" height="68" rx="10" fill={i%2?"#FFD84A":"#8BEFFF"}/>)}</g><path d="M180 1240 Q540 1040 900 1240" fill="none" stroke="#FFD84A" strokeWidth="12" strokeDasharray="14 18" strokeDashoffset={-d}/><Card x={540} y={1430} title="DATA DIGITAL" sub="Diubah menjadi sinyal"/> </>:phase===2?<><Fiber x={540} y={920} w={820}/>{Array.from({length:7}).map((_,i)=><Pulse key={i} x={160+(f*12+i*125)%760} y={920} r={13}/>) }<Card x={540} y={1200} title="PULSA CAHAYA" sub="Bergerak di dalam fiber optic"/></>:phase===3?<><Building x={140} y={1120} h={350}/><Building x={330} y={1120} h={500}/><Building x={560} y={1120} h={410}/><Building x={790} y={1120} h={550}/>{commonLine}<Pulse x={540} y={1080}/></>:<><Router x={540} y={1100}/><Person x={300} y={1240} scale={.85}/><Card x={760} y={1300} title="INFORMASI DITERIMA" sub="Konten tampil di perangkat"/></>;
- case 2:
-  return phase===0?<><g transform="translate(540 900)"><rect x="-390" y="-100" width="780" height="200" rx="100" fill="#9A5D39" stroke="#FFE0A8" strokeWidth="12"/>{Array.from({length:13}).map((_,i)=><circle key={i} cx={-300+i*50} cy="0" r="19" fill="#FFD18A" stroke="#6C3B24" strokeWidth="5"/>)}</g><Card x={540} y={1200} title="KABEL TEMBAGA" sub="Mengirim sinyal listrik"/></>:phase===1?<><path d={`M130 920 ${Array.from({length:24},(_,i)=>`L ${165+i*33} ${920+Math.sin(i*1.4+f/5)*85}`).join(" ")}`} fill="none" stroke="#FFD84A" strokeWidth="12"/>{Array.from({length:8}).map((_,i)=><Pulse key={i} x={170+i*105} y={920+Math.sin(i*1.4+f/5)*85} r={12}/>) }<Card x={540} y={1200} title="ARUS LISTRIK" sub="Sinyal merambat sebagai energi listrik"/></>:phase===2?<><Fiber x={540} y={900} w={860}/><path d="M150 900 H930" stroke="#FFFFFF" strokeWidth="18" strokeDasharray="8 28" strokeDashoffset={-d}/><Card x={540} y={1200} title="FIBER OPTIC" sub="Menggunakan cahaya"/></>:phase===3?<><g transform="translate(540 900)"><circle r="300" fill="#0A3D7B" stroke="#A7F4FF" strokeWidth="10"/><circle r="235" fill="#1C70B8" stroke="#FFFFFF" strokeWidth="9"/><circle r="165" fill="#8BEAFF" stroke="#DDFEFF" strokeWidth="8"/><circle r="95" fill="#12C6E9"/></g><Card x={540} y={1320} title="PENAMPANG FIBER" sub="Lapisan pelindung dan inti"/></>:<><g transform="translate(540 900)"><circle r="230" fill="none" stroke="#53E6FF" strokeWidth="18"/><path d={`M-170 0 Q-80 -110 0 0 T170 0`} fill="none" stroke="#FFFFFF" strokeWidth="15" strokeDasharray="18 12" strokeDashoffset={-d}/></g><Card x={540} y={1300} title="CAHAYA TERPANDU" sub="Dipantulkan di dalam inti"/></>;
- case 3:
-  return phase===0?<><g transform="translate(540 900)"><circle r="300" fill="#0A3479" stroke="#B9EFFF" strokeWidth="15"/><circle r="230" fill="#2479C9" stroke="#71DFFF" strokeWidth="14"/><circle r="155" fill="#9CEEFF" stroke="#FFFFFF" strokeWidth="10"/><circle r="85" fill="#18C9E8"/></g><Card x={540} y={1320} title="LAPISAN FIBER" sub="Struktur kabel optik"/></>:phase===1?<><g transform="translate(540 900)"><circle r="275" fill="#0B4C91" stroke="#B9EFFF" strokeWidth="22"/><circle r="185" fill="#9CEEFF" stroke="#FFFFFF" strokeWidth="12"/></g><Card x={540} y={1320} title="OUTER JACKET" sub="Melindungi bagian dalam"/></>:phase===2?<><g transform="translate(540 900)"><circle r="245" fill="#237CC5" stroke="#FFFFFF" strokeWidth="18"/><circle r="155" fill="#13C5E8" stroke="#A9F6FF" strokeWidth="12"/></g><Card x={540} y={1320} title="CLADDING" sub="Menjaga cahaya tetap terpandu"/></>:phase===3?<><g transform="translate(540 900)"><circle r="160" fill="#15C9EA" stroke="#FFFFFF" strokeWidth="15"/><path d={`M-125 0 Q-60 -95 0 0 T125 0`} fill="none" stroke="#FFFFFF" strokeWidth="15" strokeDasharray="16 12" strokeDashoffset={-d}/></g><Card x={540} y={1320} title="CORE" sub="Jalur utama cahaya"/></>:<><Fiber x={540} y={900} w={850}/><Pulse x={180+(f*10)%720} y={900}/><Card x={540} y={1200} title="CAHAYA BERGERAK" sub="Membawa informasi di dalam inti"/></>;
- case 4:
-  return phase===0?<><g transform="translate(540 900)">{[0,1,2,3,4,5].map(i=><g key={i} transform={`translate(${-220+(i%3)*220} ${Math.floor(i/3)*180-90})`}><rect x="-70" y="-60" width="140" height="120" rx="18" fill="#0C559B" stroke="#9AF3FF" strokeWidth="7"/><text textAnchor="middle" y="14" fill="#FFFFFF" fontSize="42" fontWeight="900">{i%2?"1":"0"}</text></g>)}</g><Card x={540} y={1300} title="DATA DIGITAL" sub="Foto, video, suara, pesan"/></>:phase===1?<><path d={`M150 900 ${Array.from({length:30},(_,i)=>`L ${175+i*25} ${900+Math.sin(i*1.1)*100}`).join(" ")}`} fill="none" stroke="#FFD84A" strokeWidth="13"/><Card x={540} y={1200} title="ENCODING" sub="Data disusun menjadi pola sinyal"/></>:phase===2?<><Fiber x={540} y={900} w={880}/>{Array.from({length:8}).map((_,i)=><Pulse key={i} x={120+(f*13+i*115)%840} y={900} r={13}/>) }<Card x={540} y={1200} title="TRANSMISI OPTIK" sub="Pulsa cahaya melintasi kabel"/></>:phase===3?<><g transform="translate(540 900)"><rect x="-180" y="-240" width="360" height="480" rx="35" fill="#0B4D8B" stroke="#A6F5FF" strokeWidth="10"/><rect x="-115" y="-170" width="230" height="100" rx="16" fill="#133D74"/><path d="M-120 -15 H120 M-120 55 H120 M-120 125 H120" stroke="#5DE5FF" strokeWidth="13" strokeDasharray="22 15" strokeDashoffset={-d}/></g><Card x={540} y={1320} title="RECEIVER" sub="Menerima pulsa cahaya"/></>:<><g transform="translate(540 900)"><rect x="-130" y="-190" width="260" height="380" rx="35" fill="#DDFBFF" stroke="#54DDF8" strokeWidth="10"/><rect x="-95" y="-145" width="190" height="250" rx="15" fill="#0D4E90"/><path d="M-65 -40 L-15 15 70 -80" stroke="#FFD84A" strokeWidth="17" fill="none" strokeLinecap="round"/></g><Card x={540} y={1320} title="DATA KEMBALI" sub="Informasi siap ditampilkan"/></>;
- case 5:
-  return phase===0?<><HouseGraphic x={540} y={950}/><Card x={540} y={1320} title="SATU RUMAH" sub="Koneksi internet dimulai dari sini"/></>:phase===1?<><Building x={130} y={1160} h={340}/><Building x={340} y={1160} h={490}/><Building x={610} y={1160} h={390}/><Building x={830} y={1160} h={520}/><Card x={540} y={1370} title="LINGKUNGAN KOTA" sub="Banyak lokasi terhubung"/></>:phase===2?<><Fiber x={540} y={930} w={900}/>{Array.from({length:6}).map((_,i)=><Pulse key={i} x={130+(f*10+i*155)%820} y={930}/>) }<Card x={540} y={1220} title="JARINGAN UTAMA" sub="Jalur penghubung antarwilayah"/></>:phase===3?<><g transform="translate(540 900)"><circle r="290" fill="#0A3D7B" stroke="#80ECFF" strokeWidth="8"/>{Array.from({length:8}).map((_,i)=><g key={i} transform={`rotate(${i*45}) translate(0 -220)`}><circle r="38" fill="#FFD84A" stroke="#FFFFFF" strokeWidth="6"/></g>)}<circle r="75" fill="#16C7E9"/></g><Card x={540} y={1320} title="TITIK JARINGAN" sub="Data diteruskan ke tujuan"/></>:<><Person x={270} y={1080}/><Person x={810} y={1080} color="#FF91B5"/><path d="M350 900 Q540 760 730 900" fill="none" stroke="#53E6FF" strokeWidth="14" strokeDasharray="18 14" strokeDashoffset={-d}/><Card x={540} y={1320} title="KOTA TERHUBUNG" sub="Rumah, kantor, dan layanan digital"/></>;
- case 6:
-  return phase===0?<><g transform="translate(540 900)"><rect x="-300" y="-220" width="600" height="440" rx="45" fill="#0C4C8C" stroke="#7EEBFF" strokeWidth="9"/>{Array.from({length:8}).map((_,i)=><rect key={i} x={-235+i*65} y={-100-(i%3)*35} width="38" height={100+(i%3)*35} rx="8" fill={i%2?"#FFD84A":"#59E7FA"}/>)}</g><Card x={540} y={1320} title="KAPASITAS BESAR" sub="Membawa banyak data"/></>:phase===1?<><Fiber x={540} y={900} w={900}/><path d="M110 1050 H970" stroke="#FFFFFF" strokeWidth="4" strokeDasharray="8 20"/><Card x={540} y={1250} title="JARAK JAUH" sub="Sinyal tetap terpandu sepanjang kabel"/></>:phase===2?<><g transform="translate(540 900)"><circle r="240" fill="#0C4D8F" stroke="#7CEAFF" strokeWidth="10"/><path d="M-140 -140 L140 140 M-140 140 L140 -140" stroke="#FF91B5" strokeWidth="22"/><path d="M-220 0 H220 M0 -220 V220" stroke="#FFD84A" strokeWidth="10" strokeDasharray="14 20"/></g><Card x={540} y={1320} title="TAHAN GANGGUAN EMI" sub="Tidak mudah terganggu elektromagnetik"/></>:phase===3?<><Router x={540} y={1030}/><path d={`M250 850 Q540 650 830 850`} stroke="#52E5FF" strokeWidth="12" fill="none" strokeDasharray="20 15" strokeDashoffset={-d}/><Card x={540} y={1320} title="KONEKSI STABIL" sub="Mendukung komunikasi andal"/></>:<><Card x={540} y={840} title="CEPAT" sub="Kapasitas data besar"/><Card x={540} y={1080} title="JAUH" sub="Jangkauan transmisi panjang"/><Card x={540} y={1320} title="STABIL" sub="Tahan interferensi elektromagnetik"/></>;
- case 7:
-  return phase===0?<><g transform="translate(540 900) rotate(-8)"><rect x="-125" y="-230" width="250" height="460" rx="42" fill="#102D60" stroke="#E5FCFF" strokeWidth="10"/><rect x="-98" y="-185" width="196" height="340" rx="18" fill="#1C75B9"/><circle cy="185" r="12" fill="#FFFFFF"/></g><Card x={540} y={1320} title="PERANGKAT PENGIRIM" sub="Data berasal dari perangkat"/></>:phase===1?<><Fiber x={540} y={900} w={900}/>{Array.from({length:7}).map((_,i)=><Pulse key={i} x={120+(f*11+i*130)%840} y={900} r={13}/>) }<Card x={540} y={1220} title="JALUR FIBER OPTIC" sub="Data dikirim sebagai cahaya"/></>:phase===2?<><g transform="translate(540 920)"><path d="M-180 220 L0 -240 180 220 M-110 30 H110 M-145 125 H145" fill="none" stroke="#DDFBFF" strokeWidth="15"/><path d="M-90 -5 Q0 -110 90 -5 M-55 45 Q0 -10 55 45" fill="none" stroke="#52E5FF" strokeWidth="12"/></g><Card x={540} y={1320} title="TITIK DISTRIBUSI" sub="Jaringan diteruskan ke pengguna"/></>:phase===3?<><Router x={540} y={1000}/><path d="M390 850 Q540 700 690 850" fill="none" stroke="#56E8FF" strokeWidth="12" strokeDasharray="16 12" strokeDashoffset={-d}/><Card x={540} y={1320} title="PENERIMA" sub="Perangkat menerima koneksi"/></>:<><Person x={540} y={1080} scale={1.15}/><Card x={540} y={1360} title="INFORMASI DITERIMA" sub="Pengguna mengakses internet"/></>;
- case 8:
-  return phase===0?<><HouseGraphic x={540} y={950}/><Person x={300} y={1150} scale={.8}/><Person x={790} y={1150} color="#FF91B5" scale={.8}/><Card x={540} y={1430} title="RUMAH TERHUBUNG" sub="Keluarga menggunakan internet"/></>:phase===1?<><Router x={540} y={980}/><Card x={540} y={1300} title="WI-FI ROUTER" sub="Membagikan koneksi ke perangkat"/></>:phase===2?<><g transform="translate(540 900)"><path d="M-300 -40 Q0 -330 300 -40 M-210 30 Q0 -180 210 30 M-115 100 Q0 -15 115 100" fill="none" stroke="#75EEFF" strokeWidth="22" strokeLinecap="round" strokeDasharray="22 15" strokeDashoffset={-d}/><circle cy="175" r="25" fill="#FFD84A"/></g><Card x={540} y={1320} title="SINYA WI-FI" sub="Menjangkau perangkat di rumah"/></>:phase===3?<><g transform="translate(540 900)"><rect x="-280" y="-180" width="560" height="360" rx="32" fill="#0B4B8D" stroke="#A1F3FF" strokeWidth="10"/><path d="M-210 100 L-110 -20 -10 55 90 -80 210 100" fill="none" stroke="#FFD84A" strokeWidth="15"/><circle cx="130" cy="-95" r="28" fill="#FF91B5"/></g><Card x={540} y={1320} title="STREAMING & VIDEO CALL" sub="Aktivitas digital berjalan"/></>:<><Person x={300} y={1080} scale={.8}/><Person x={790} y={1080} color="#FF91B5" scale={.8}/><Router x={540} y={1050}/><Card x={540} y={1420} title="SATU KONEKSI" sub="Mendukung aktivitas seluruh keluarga"/></>;
- default:
-  return phase===0?<><Building x={120} y={1160} h={380}/><Building x={340} y={1160} h={520}/><Building x={620} y={1160} h={420}/><Building x={850} y={1160} h={560}/><Card x={540} y={1400} title="JARINGAN FIBER OPTIC" sub="Infrastruktur internet modern"/></>:phase===1?<><Fiber x={540} y={900} w={900}/><Pulse x={220+(f*12)%640} y={900}/><Card x={540} y={1240} title="DATA MENJADI CAHAYA" sub="Informasi dikirim melalui serat optik"/></>:phase===2?<><g transform="translate(540 900)"><circle r="270" fill="#0A3C7B" stroke="#7BEAFF" strokeWidth="10"/><circle r="180" fill="#1B77BC" stroke="#D8FBFF" strokeWidth="10"/><circle r="90" fill="#18C9E8"/></g><Card x={540} y={1320} title="SERAT OPTIK" sub="Inti, cladding, dan pelindung"/></>:phase===3?<><HouseGraphic x={540} y={970}/><Router x={540} y={1150}/><path d="M360 850 Q540 680 720 850" stroke="#5DEBFF" strokeWidth="14" fill="none" strokeDasharray="18 14" strokeDashoffset={-d}/><Card x={540} y={1450} title="INTERNET RUMAH" sub="Koneksi sampai ke pengguna"/></>:<><Person x={300} y={1080}/><Person x={790} y={1080} color="#FF91B5"/><Card x={540} y={1390} title="XL HOME" sub="Koneksi untuk aktivitas digital di rumah"/></>;
- }
+const palettes=[
+ ["#061B43","#0A5592","#35C8E8"],["#08234D","#155A9B","#75DFFF"],["#071A3D","#284D93","#A2EFFF"],
+ ["#101D50","#155D9C","#58DDF3"],["#06244B","#126A91","#78E6C4"],["#0A2044","#28568C","#F7C86A"],
+ ["#081C42","#176A9C","#5CE0E8"],["#0B1D48","#235B9A","#FFCB72"],["#081B3D","#104E87","#54DFF0"]
+];
+const Person:React.FC<{x:number;y:number;color?:string;scale?:number;f:number;flip?:boolean}>=({x,y,color="#FFC94F",scale=1,f,flip=false})=>{
+ const swing=Math.sin(f/5)*13,bob=Math.sin(f/8)*7;
+ return <g transform={`translate(${x} ${y+bob}) scale(${flip?-scale:scale} ${scale})`} stroke="#08244E" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+  <circle cy="-112" r="42" fill="#EFC19B"/><path d="M-38 -142 Q-5 -190 39 -143 L35 -115 Q0 -138 -38 -119Z" fill="#173A67" stroke="none"/>
+  <path d="M-30 -65 Q0 -84 31 -65 L45 42 L-43 42Z" fill={color}/>
+  <path d={`M-25 40 L${-48-swing} 116 M28 40 L${50+swing} 116 M-30 -42 L${-82-swing} 24 M30 -42 L${76+swing} -95`} fill="none" stroke="#EFC19B" strokeWidth="22"/>
+ </g>;
 };
-const HouseGraphic:React.FC<{x:number;y:number}>=({x,y})=><g transform={`translate(${x} ${y})`}><path d="M-260 -30 L0 -250 260 -30 V220 H-260Z" fill="#0B4C8C" stroke="#A3F3FF" strokeWidth="12"/><rect x="-80" y="55" width="160" height="165" rx="12" fill="#FFD84A"/><rect x="-205" y="10" width="80" height="90" fill="#8DEEFF"/><rect x="125" y="10" width="80" height="90" fill="#8DEEFF"/></g>;
-
+const Tower:React.FC<{x:number;y:number;f:number}>=({x,y,f})=><g transform={`translate(${x} ${y})`}>
+ <path d="M0 0 L0 -530 M-100 0 L0 -530 100 0 M-78 -120 H78 M-55 -250 H55 M-30 -380 H30" fill="none" stroke="#D7F8FF" strokeWidth="12"/>
+ <path d="M-115 -390 Q0 -520 115 -390 M-80 -330 Q0 -420 80 -330 M-42 -270 Q0 -315 42 -270" fill="none" stroke="#56E7FF" strokeWidth="13" strokeLinecap="round" strokeDasharray="24 16" strokeDashoffset={-f*4}/>
+ <circle cy="-530" r="16" fill="#FFD75E"/>
+ </g>;
+const Building:React.FC<{x:number;y:number;w:number;h:number;f:number}>=({x,y,w,h,f})=><g>
+ <path d={`M${x} ${y-h} l${w*.16} -35 h${w*.84} v${h} h-${w}Z`} fill="#0A3C73" stroke="#69DFF5" strokeWidth="6"/>
+ {Array.from({length:Math.floor(h/65)}).map((_,r)=>Array.from({length:Math.max(2,Math.floor(w/42))}).map((__,c)=><rect key={r+"-"+c} x={x+16+c*38} y={y-h+25+r*60} width="17" height="25" rx="4" fill={(r+c+Math.floor(f/12))%4===0?"#FFD86A":"#8BEAFF"} opacity=".9"/>))}
+ </g>;
+const House:React.FC<{x:number;y:number;scale?:number}>=({x,y,scale=1})=><g transform={`translate(${x} ${y}) scale(${scale})`}>
+ <path d="M-240 -10 L0 -230 240 -10 V210 H-240Z" fill="#12558C" stroke="#A4F3FF" strokeWidth="12"/>
+ <path d="M-270 -10 L0 -265 270 -10" fill="none" stroke="#FFD56C" strokeWidth="20" strokeLinecap="round"/>
+ <rect x="-68" y="58" width="136" height="152" rx="12" fill="#FFD56C"/><rect x="-190" y="25" width="76" height="82" fill="#8BEAFF"/><rect x="114" y="25" width="76" height="82" fill="#8BEAFF"/>
+ </g>;
+const Router:React.FC<{x:number;y:number;f:number}>=({x,y,f})=><g transform={`translate(${x} ${y})`}>
+ <path d="M-42 -10 L-52 -130 M42 -10 L52 -130" stroke="#D8FAFF" strokeWidth="10" strokeLinecap="round"/>
+ <rect x="-88" y="-18" width="176" height="110" rx="25" fill="#E5FBFF" stroke="#56DFF5" strokeWidth="8"/>
+ <path d={`M-42 20 Q0 -28 42 20 M-28 40 Q0 12 28 40`} fill="none" stroke="#1769A5" strokeWidth="9" strokeLinecap="round"/>
+ <circle cx="0" cy="70" r="7" fill="#FFD75E"/><path d={`M-90 -145 Q0 -245 90 -145`} fill="none" stroke="#57E7FF" strokeWidth="8" strokeDasharray="20 16" strokeDashoffset={-f*3}/>
+ </g>;
+const Cable:React.FC<{f:number;y:number}>=({f,y})=><g>
+ <path d={`M-60 ${y} Q260 ${y-160} 540 ${y} T1140 ${y-10}`} fill="none" stroke="#0B3A75" strokeWidth="52" strokeLinecap="round"/>
+ <path d={`M-60 ${y} Q260 ${y-160} 540 ${y} T1140 ${y-10}`} fill="none" stroke="#53DDF5" strokeWidth="8" strokeLinecap="round"/>
+ <path d={`M-60 ${y} Q260 ${y-160} 540 ${y} T1140 ${y-10}`} fill="none" stroke="#FFF4B5" strokeWidth="10" strokeDasharray="4 36" strokeDashoffset={-f*9}/>
+ </g>;
+const MapNetwork:React.FC<{f:number}>=({f})=><g>
+ <path d="M80 780 L290 660 470 760 680 610 960 720 890 1040 650 1130 410 1020 170 1110Z" fill="#0D4C82" stroke="#69E9EF" strokeWidth="6" opacity=".85"/>
+ {[[170,850],[300,700],[480,780],[680,640],[900,750],[820,1010],[600,1080],[380,980],[210,1080]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="24" fill="#FFD45F"/><circle cx={x} cy={y} r="42" fill="none" stroke="#65E9F8" strokeWidth="5" opacity=".7"/></g>)}
+ <path d={`M170 850 L300 700 480 780 680 640 900 750 M170 850 L210 1080 380 980 600 1080 820 1010 900 750`} fill="none" stroke="#E5FCFF" strokeWidth="9" strokeDasharray="20 16" strokeDashoffset={-f*5}/>
+ </g>;
+const Garden:React.FC<{f:number}>=({f})=><g>
+ <path d="M0 1320 Q250 1170 500 1310 T1080 1270 V1920 H0Z" fill="#073F4F"/>
+ {Array.from({length:12}).map((_,i)=>{const x=35+i*92,h=150+(i%4)*55;return <g key={i} transform={`translate(${x} 1320)`}><path d={`M0 0 V-${h}`} stroke="#9BCB86" strokeWidth="15"/><circle cy={-h} r={52+(i%3)*12} fill={i%2?"#1E956D":"#2AA779"}/><circle cx="-30" cy={-h+18} r="33" fill="#48B987"/><circle cx="28" cy={-h+20} r="34" fill="#167F62"/></g>})}
+ <path d={`M0 1540 Q270 1390 540 1540 T1080 1500`} fill="none" stroke="#E8D49A" strokeWidth="24" strokeDasharray="5 18" strokeDashoffset={-f*2}/>
+ </g>;
+const Background:React.FC<{scene:number;phase:number;f:number}>=({scene,phase,f})=>{
+ const p=palettes[(scene-1)%palettes.length];const city=[1,5,6,9].includes(scene)||phase===3;
+ return <g>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stopColor={p[0]}/><stop offset=".62" stopColor={p[1]}/><stop offset="1" stopColor={p[2]}/></linearGradient><radialGradient id="sun"><stop stopColor="#FFF8C9" stopOpacity=".9"/><stop offset="1" stopColor="#FFF8C9" stopOpacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx={scene%2?820:250} cy={300+phase*45} r="260" fill="url(#sun)" opacity=".5"/>
+  {Array.from({length:42}).map((_,i)=><circle key={i} cx={(i*181+scene*73)%1080} cy={(i*293+phase*31)%1400} r={i%3+2} fill="#D8F8FF" opacity=".25"/>)}
+  {city&&<g transform={`translate(${Math.sin(f/60)*22} 0)`} opacity=".6">{Array.from({length:9}).map((_,i)=><Building key={i} x={i*132-20} y={1220} w={112} h={250+(i*71)%330} f={f}/>)}</g>}
+  {scene===5&&<Garden f={f}/>}
+  {scene===6&&<g opacity=".85"><Tower x={850} y={1260} f={f}/><Tower x={220} y={1280} f={f}/></g>}
+  {scene===7&&<MapNetwork f={f}/>}
+  {scene===8&&<g opacity=".45"><House x={540} y={1200} scale={1.6}/></g>}
+  {scene===9&&<g opacity=".45"><Tower x={840} y={1340} f={f}/><House x={250} y={1300}/></g>}
+ </g>;
+};
+const Content:React.FC<{scene:number;phase:number;f:number}>=({scene,phase,f})=>{
+ const pulseX=100+(f*13)%880;
+ if(scene===1){
+  if(phase===0)return <><Person x={280} y={1110} f={f} scale={1.2}/><g transform={`translate(760 870) rotate(${Math.sin(f/12)*7})`}><rect x="-78" y="-150" width="156" height="300" rx="28" fill="#102D60" stroke="#DDFBFF" strokeWidth="10"/><rect x="-58" y="-120" width="116" height="225" rx="15" fill="#47D8F4"/></g><Cable f={f} y={1320}/></>;
+  if(phase===1)return <><g transform="translate(540 900)">{Array.from({length:8}).map((_,i)=><g key={i} transform={`translate(${(i%4)*145-220} ${Math.floor(i/4)*170-80})`}><rect x="-52" y="-58" width="104" height="116" rx="16" fill="#0C4C86" stroke="#A4F1FF" strokeWidth="6"/><text y="17" textAnchor="middle" fill="white" fontSize="45" fontWeight="bold">{i%2}</text></g>)}</g><path d="M130 1250 Q540 950 950 1250" fill="none" stroke="#FFE06E" strokeWidth="12" strokeDasharray="20 18" strokeDashoffset={-f*6}/></>;
+  if(phase===2)return <><Cable f={f} y={960}/>{Array.from({length:8}).map((_,i)=><circle key={i} cx={(pulseX+i*118)%1080} cy={960} r="18" fill="#FFFFFF" stroke="#6CEBFF" strokeWidth="8"/>)}</>;
+  if(phase===3)return <>{[100,330,560,790].map((x,i)=><Building key={i} x={x} y={1320} w={180} h={370+i*80} f={f}/>) }<Cable f={f} y={1160}/></>;
+  return <><Router x={540} y={1120} f={f}/><Person x={260} y={1250} f={f}/><path d="M390 900 Q540 680 690 900" stroke="#65E9FF" strokeWidth="10" fill="none" strokeDasharray="18 14" strokeDashoffset={-f*4}/></>;
+ }
+ if(scene===2||scene===3){
+  if(phase===0)return <><Cable f={f} y={960}/><g transform="translate(540 960)"><circle r="210" fill="#9C6545" stroke="#FFE0A8" strokeWidth="18"/>{Array.from({length:12}).map((_,i)=><circle key={i} cx={Math.cos(i*Math.PI/6)*145} cy={Math.sin(i*Math.PI/6)*145} r="28" fill="#FFD89B"/>)}</g></>;
+  if(phase===1)return <><g transform="translate(540 930)"><circle r="300" fill="#0B477D" stroke="#D7F8FF" strokeWidth="18"/><circle r="230" fill="#1D79B7" stroke="#8CEBFF" strokeWidth="16"/><circle r="155" fill="#A4F1FF" stroke="#FFFFFF" strokeWidth="14"/><circle r="80" fill="#12C9E6"/></g></>;
+  if(phase===2)return <><g transform="translate(540 930)"><circle r="260" fill="none" stroke="#B6EFFF" strokeWidth="36"/><circle r="180" fill="none" stroke="#49CDEB" strokeWidth="34"/><circle r="100" fill="#12C9E6" stroke="#FFFFFF" strokeWidth="12"/><path d={`M-85 0 Q-40 -80 0 0 T85 0`} stroke="white" strokeWidth="12" fill="none" strokeDasharray="15 12" strokeDashoffset={-f*6}/></g></>;
+  if(phase===3)return <><Cable f={f} y={950}/><path d={`M120 950 H960`} stroke="#FFF8CA" strokeWidth="9" strokeDasharray="6 28" strokeDashoffset={-f*8}/><Tower x={540} y={1360} f={f}/></>;
+  return <><g transform="translate(540 950)"><circle r="220" fill="none" stroke="#6AE7F7" strokeWidth="16"/><circle r="155" fill="none" stroke="#DDFBFF" strokeWidth="9" strokeDasharray="18 12"/><circle r="78" fill="#FFF0A0"/></g><Person x={250} y={1320} f={f} color="#FF91B5"/></>;
+ }
+ if(scene===4){
+  if(phase===0)return <><g transform="translate(540 920)">{Array.from({length:10}).map((_,i)=><g key={i} transform={`translate(${(i%5)*145-290} ${Math.floor(i/5)*190-80})`}><rect x="-55" y="-68" width="110" height="136" rx="15" fill="#0A4B8C" stroke="#8DEEFF" strokeWidth="7"/><text y="22" textAnchor="middle" fontSize="54" fill="#FFFFFF">{i%2}</text></g>)}</g></>;
+  if(phase===1)return <><path d={`M70 950 ${Array.from({length:30},(_,i)=>`L ${100+i*31} ${950+Math.sin(i/2+f/10)*100}`).join(" ")}`} fill="none" stroke="#FFE06B" strokeWidth="15"/><Person x={260} y={1290} f={f}/></>;
+  if(phase===2)return <><Cable f={f} y={980}/>{Array.from({length:7}).map((_,i)=><circle key={i} cx={(pulseX+i*150)%1080} cy={980} r="17" fill="#FFF" stroke="#5DE6FF" strokeWidth="8"/>)}</>;
+  if(phase===3)return <><g transform="translate(540 950)"><rect x="-230" y="-280" width="460" height="560" rx="42" fill="#0C4D89" stroke="#A5F4FF" strokeWidth="12"/>{Array.from({length:5}).map((_,i)=><rect key={i} x="-160" y={-210+i*90} width="320" height="48" rx="10" fill="#55DFF5" opacity={.5+i*.1}/>)}</g></>;
+  return <><g transform="translate(540 950)"><rect x="-150" y="-230" width="300" height="460" rx="38" fill="#E5FBFF" stroke="#53DDF5" strokeWidth="12"/><rect x="-112" y="-170" width="224" height="300" rx="15" fill="#0B4D88"/><path d="M-70 -20 L-15 40 75 -70" fill="none" stroke="#FFD75E" strokeWidth="22"/></g><Person x={820} y={1290} f={f}/></>;
+ }
+ if(scene===5){
+  if(phase===0)return <><House x={540} y={1190}/><Person x={245} y={1330} f={f}/><Person x={840} y={1330} f={f} color="#FF8FB7"/></>;
+  if(phase===1)return <><Garden f={f}/><path d="M0 1210 Q270 1070 540 1210 T1080 1180" fill="none" stroke="#63E9E5" strokeWidth="12"/></>;
+  if(phase===2)return <><Building x={80} y={1330} w={190} h={430} f={f}/><Building x={330} y={1330} w={190} h={590} f={f}/><Building x={580} y={1330} w={190} h={480} f={f}/><Building x={830} y={1330} w={190} h={650} f={f}/></>;
+  if(phase===3)return <><MapNetwork f={f}/><Cable f={f} y={1190}/></>;
+  return <><House x={260} y={1280} scale=".8" as any/><Tower x={820} y={1370} f={f}/><Cable f={f} y={1050}/></>;
+ }
+ if(scene===6){
+  if(phase===0)return <><Tower x={540} y={1420} f={f}/><Cable f={f} y={1140}/></>;
+  if(phase===1)return <><Building x={180} y={1350} w={250} h={650} f={f}/><Building x={650} y={1350} w={250} h={650} f={f}/><Cable f={f} y={1060}/></>;
+  if(phase===2)return <><g transform="translate(540 940)"><circle r="280" fill="#0C4C87" stroke="#8CEAFF" strokeWidth="12"/><path d="M-180 -180 L180 180 M-180 180 L180 -180" stroke="#FF9DB8" strokeWidth="24"/><path d="M-240 0 H240 M0 -240 V240" stroke="#FFD96D" strokeWidth="12" strokeDasharray="16 20"/></g></>;
+  if(phase===3)return <><MapNetwork f={f}/><Tower x={540} y={1430} f={f}/></>;
+  return <><Person x={250} y={1310} f={f}/><Person x={820} y={1310} f={f} color="#FF92B8"/><Cable f={f} y={1110}/></>;
+ }
+ if(scene===7){
+  if(phase===0)return <><MapNetwork f={f}/><Person x={220} y={1320} f={f}/></>;
+  if(phase===1)return <><Tower x={540} y={1400} f={f}/><Cable f={f} y={1050}/></>;
+  if(phase===2)return <><Building x={90} y={1320} w={210} h={450} f={f}/><Building x={390} y={1320} w={210} h={590} f={f}/><Building x={690} y={1320} w={210} h={500} f={f}/></>;
+  if(phase===3)return <><House x={540} y={1200}/><Router x={540} y={1390} f={f}/></>;
+  return <><Person x={320} y={1310} f={f}/><Person x={760} y={1310} f={f} color="#FF91B5"/><path d="M340 960 Q540 760 740 960" fill="none" stroke="#6DEBFF" strokeWidth="14" strokeDasharray="18 14" strokeDashoffset={-f*5}/></>;
+ }
+ if(scene===8){
+  if(phase===0)return <><House x={540} y={1200}/><Person x={310} y={1340} f={f}/><Person x={770} y={1340} f={f} color="#FF91B5"/></>;
+  if(phase===1)return <><Router x={540} y={1120} f={f}/><path d="M250 900 Q540 620 830 900" fill="none" stroke="#6DEBFF" strokeWidth="14" strokeDasharray="20 15" strokeDashoffset={-f*5}/></>;
+  if(phase===2)return <><Person x={250} y={1300} f={f}/><Person x={820} y={1300} f={f} color="#FF91B5"/><g transform="translate(540 950)"><path d="M-300 -60 Q0 -350 300 -60 M-220 20 Q0 -190 220 20 M-120 100 Q0 -20 120 100" fill="none" stroke="#6DEBFF" strokeWidth="22" strokeLinecap="round"/></g></>;
+  if(phase===3)return <><g transform="translate(540 960)"><rect x="-270" y="-190" width="540" height="380" rx="35" fill="#0D4C86" stroke="#A5F2FF" strokeWidth="10"/><path d="M-200 100 L-90 -30 0 50 110 -90 200 100" fill="none" stroke="#FFD86A" strokeWidth="16"/></g></>;
+  return <><House x={540} y={1210}/><Router x={540} y={1430} f={f}/></>;
+ }
+ // Scene 9: branded closing sequence, distinct location and product beats.
+ if(phase===0)return <><Building x={70} y={1340} w={210} h={480} f={f}/><Building x={350} y={1340} w={210} h={630} f={f}/><Building x={700} y={1340} w={210} h={560} f={f}/><Cable f={f} y={1110}/></>;
+ if(phase===1)return <><Tower x={820} y={1380} f={f}/><MapNetwork f={f}/></>;
+ if(phase===2)return <><House x={540} y={1220}/><Router x={540} y={1420} f={f}/></>;
+ if(phase===3)return <><Person x={300} y={1330} f={f}/><Person x={780} y={1330} f={f} color="#FF91B5"/><path d="M350 970 Q540 760 730 970" stroke="#6DEBFF" strokeWidth="14" fill="none" strokeDasharray="20 15" strokeDashoffset={-f*5}/></>;
+ return <><House x={540} y={1210}/><Cable f={f} y={1040}/></>;
+};
+const TRANSITIONS=["zoom","pan","rotate","iris","diagonal"];
 export const SceneMotionLayer:React.FC<Props>=({scene,phase,phaseProgress})=>{
  const f=useCurrentFrame();
- const enter=interpolate(phaseProgress,[0,.18,.82,1],[0,1,1,0],clamp);
- const slide=interpolate(phaseProgress,[0,.2,.82,1],[150,0,0,-120],clamp);
- const scale=interpolate(phaseProgress,[0,.2,.8,1],[.82,1,1.04,.92],clamp);
- const wipe=interpolate(phaseProgress,[0,.16,.3],[1080,1080,-1080],{extrapolateRight:"clamp"});
- return <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>
- <defs><radialGradient id="sceneBg"><stop stopColor="#0D4C91"/><stop offset="1" stopColor="#031334"/></radialGradient><filter id="softGlow"><feGaussianBlur stdDeviation="12"/></filter></defs>
- <rect width="1080" height="1920" fill="url(#sceneBg)"/>
- <g opacity=".2">{Array.from({length:48}).map((_,i)=><circle key={i} cx={(i*197)%1080} cy={(i*317)%1920} r={i%3+2} fill="#9CEFFF"/>)}</g>
- <g opacity={enter} transform={`translate(0 ${slide}) translate(540 960) scale(${scale}) translate(-540 -960)`}>
-  <BeatVisual scene={scene} phase={phase} f={f}/>
- </g>
- <path d={`M${wipe} 0 L${wipe+170} 0 L${wipe-170} 1920 L${wipe-340} 1920Z`} fill="#4DE6FF" opacity={phaseProgress<.3?.7:0}/>
- <rect x="24" y="24" width="1032" height="1872" rx="42" fill="none" stroke="#43DFFF" strokeWidth="4" opacity=".55"/>
+ const enter=interpolate(phaseProgress,[0,.16,.78,1],[0,1,1,0],clamp);
+ const camera=TRANSITIONS[(scene+phase)%TRANSITIONS.length];
+ const zoom=camera==="zoom"?interpolate(phaseProgress,[0,.25,.72,1],[1.48,1,1.08,.72],clamp):camera==="iris"?interpolate(phaseProgress,[0,.22,.78,1],[.35,1,1,1.25],clamp):interpolate(phaseProgress,[0,.2,.8,1],[1.18,1,1.04,.9],clamp);
+ const rotate=camera==="rotate"?interpolate(phaseProgress,[0,.2,.8,1],[-5,0,0,4],clamp):0;
+ const tx=camera==="pan"?interpolate(phaseProgress,[0,.25,.75,1],[180,0,-50,-220],clamp):Math.sin(f/45+scene)*12;
+ const ty=camera==="pan"?interpolate(phaseProgress,[0,.25,.75,1],[80,0,0,-80],clamp):interpolate(phaseProgress,[0,1],[45,-25],clamp);
+ const wipe=interpolate(phaseProgress,[0,.22,.36],[1080,1080,-1080],{extrapolateRight:"clamp"});
+ const iris=interpolate(phaseProgress,[0,.22,.4],[0,0,1550],{extrapolateRight:"clamp"});
+ return <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>
+  <Background scene={scene} phase={phase} f={f}/>
+  <g opacity={enter} transform={`translate(${540+tx} ${960+ty}) rotate(${rotate}) scale(${zoom}) translate(-540 -960)`}>
+   <Content scene={scene} phase={phase} f={f}/>
+  </g>
+  {camera==="diagonal"&&<path d={`M${wipe} 0 L${wipe+280} 0 L${wipe-520} 1920 L${wipe-800} 1920Z`} fill="#6DEBFF" opacity={phaseProgress<.38?.8:0}/>}
+  {camera==="iris"&&<circle cx="540" cy="960" r={iris} fill="none" stroke="#D8FAFF" strokeWidth="28" opacity={phaseProgress<.4?.9:0}/>}
+  {camera==="rotate"&&<path d="M-100 1600 Q540 1200 1180 1600" stroke="#FFE08A" strokeWidth="18" fill="none" strokeDasharray="28 20" strokeDashoffset={-f*7} opacity=".75"/>}
+  <rect x="22" y="22" width="1036" height="1876" rx="42" fill="none" stroke="#79EFFF" strokeWidth="4" opacity=".5"/>
  </svg>;
 };
