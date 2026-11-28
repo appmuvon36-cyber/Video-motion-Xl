@@ -1,13 +1,13 @@
 1
-00:00:00,000 --> 00:00:06,900
+00:00:00,000 --> 00:00:06,867
 Pernah terpikir, bagaimana sebuah foto, video, atau pesan bisa berpindah begitu cepat melalui internet?
 
 2
-00:00:06,900 --> 00:00:13,100
+00:00:06,867 --> 00:00:13,067
 Ternyata, salah satu teknologi penting di baliknya menggunakan sesuatu yang sangat sederhana.
 
 3
-00:00:13,100 --> 00:00:13,567
+00:00:13,067 --> 00:00:13,567
 Cahaya!
 
 4
@@ -19,31 +19,31 @@ Teknologi ini disebut fiber optic, atau serat optik.
 Berbeda dari kabel tembaga yang mengirimkan sinyal listrik, fiber optic menggunakan cahaya untuk membawa informasi digital.
 
 6
-00:00:29,400 --> 00:00:33,500
+00:00:29,400 --> 00:00:33,467
 Di dalam kabel fiber optic terdapat serat yang sangat tipis.
 
 7
-00:00:33,500 --> 00:00:37,167
+00:00:33,467 --> 00:00:37,133
 Bagian tengahnya disebut core, tempat cahaya merambat.
 
 8
-00:00:37,167 --> 00:00:44,400
+00:00:37,133 --> 00:00:44,367
 Di sekelilingnya ada lapisan bernama cladding, yang membantu menjaga cahaya tetap terpandu di dalam serat.
 
 9
-00:00:44,400 --> 00:00:49,833
+00:00:44,367 --> 00:00:49,833
 Semua bagian ini bekerja bersama agar informasi dapat dikirimkan dengan efisien.
 
 10
-00:00:49,833 --> 00:00:55,100
+00:00:49,833 --> 00:00:55,067
 Informasi digital dikodekan menjadi pola sinyal cahaya.
 
 11
-00:00:55,100 --> 00:01:02,567
+00:00:55,067 --> 00:01:02,533
 Pulsa-pulsa cahaya ini bergerak melalui serat optik menuju perangkat penerima.
 
 12
-00:01:02,567 --> 00:01:11,467
+00:01:02,533 --> 00:01:11,467
 Di sana, sinyal optik diubah kembali menjadi sinyal yang dapat diproses sebagai data digital.
 
 13
@@ -51,19 +51,19 @@ Di sana, sinyal optik diubah kembali menjadi sinyal yang dapat diproses sebagai 
 Ketika kita mengirim foto, melakukan panggilan video, atau membuka sebuah website, data dapat menempuh perjalanan melalui jaringan fiber optic.
 
 14
-00:01:22,133 --> 00:01:32,000
+00:01:22,133 --> 00:01:31,967
 Perjalanan ini bisa melewati berbagai perangkat jaringan dan jalur komunikasi, bahkan menghubungkan kota hingga negara yang berbeda.
 
 15
-00:01:32,000 --> 00:01:34,300
+00:01:31,967 --> 00:01:34,300
 Semua berlangsung begitu cepat.
 
 16
-00:01:34,300 --> 00:01:45,633
+00:01:34,300 --> 00:01:45,600
 Fiber optic mampu membawa kapasitas data yang besar, mendukung komunikasi jarak jauh, dan memiliki ketahanan yang baik terhadap gangguan elektromagnetik.
 
 17
-00:01:45,633 --> 00:01:53,400
+00:01:45,600 --> 00:01:53,400
 Itulah sebabnya serat optik banyak digunakan sebagai bagian penting dari infrastruktur komunikasi modern.
 
 18
@@ -75,11 +75,11 @@ Jadi, internet bukan sekadar sinyal yang muncul di layar smartphone atau kompute
 Di baliknya, ada teknologi yang mengubah informasi digital menjadi sinyal cahaya, kemudian mengirimkannya melalui serat optik hingga mencapai tujuan.
 
 20
-00:02:07,800 --> 00:02:08,733
+00:02:07,800 --> 00:02:08,700
 Menarik, bukan?
 
 21
-00:02:08,733 --> 00:02:13,600
+00:02:08,700 --> 00:02:13,600
 Sekarang kita tahu, cahaya ternyata punya peran besar dalam menghubungkan dunia.
 
 22
@@ -91,23 +91,23 @@ Dan teknologi jaringan fiber optic juga menjadi salah satu pilihan untuk menghad
 Dengan koneksi internet yang sesuai kebutuhan, berbagai aktivitas digital keluarga bisa dilakukan dengan lebih nyaman.
 
 24
-00:02:26,700 --> 00:02:29,100
+00:02:26,700 --> 00:02:29,067
 Kenali pilihan internet rumah dari XL HOME.
 
 25
-00:02:29,100 --> 00:02:36,633
+00:02:29,067 --> 00:02:36,600
 Tersedia pilihan layanan sesuai ketersediaan jaringan dan kebutuhan Anda, mulai dari teknologi fiber optic hingga Fixed Wireless Access.
 
 26
-00:02:36,633 --> 00:02:42,000
+00:02:36,600 --> 00:02:42,000
 Nikmati promo biaya awal nol rupiah, gratis biaya pemasangan, dan gratis langganan bulan pertama.
 
 27
-00:02:42,000 --> 00:02:43,600
+00:02:42,000 --> 00:02:43,567
 Syarat dan ketentuan berlaku.
 
 28
-00:02:43,600 --> 00:02:46,267
+00:02:43,567 --> 00:02:46,267
 Ingin tahu layanan yang tersedia di lokasi Anda?
 
 29
