@@ -1,1 +1,24 @@
-{"name":"network-knowledge-ep01","version":"2.0.0","private":true,"scripts":{"start":"remotion studio src/index.ts","typecheck":"tsc --noEmit","build:1080":"remotion render src/index.ts NetworkKnowledgeEP01 out/NETWORK_KNOWLEDGE_EP01_1080x1920.mp4 --codec=h264","build:4k":"remotion render src/index.ts NetworkKnowledgeEP01-4K out/NETWORK_KNOWLEDGE_EP01_2160x3840.mp4 --codec=h264","still":"remotion still src/index.ts NetworkKnowledgeEP01 out/EP01-preview.png --frame=90"},"dependencies":{"@remotion/cli":"^4.0.0","@remotion/google-fonts":"^4.0.0","remotion":"^4.0.0","react":"^18.2.0","react-dom":"^18.2.0"},"devDependencies":{"@types/react":"^18.2.0","typescript":"^5.3.0"}}
+{
+  "name": "network-knowledge-ep01",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build:1080": "remotion render src/index.ts NetworkKnowledgeEP01 out/NETWORK_KNOWLEDGE_EP01_1080x1920.mp4 --codec=h264",
+    "build:4k": "remotion render src/index.ts NetworkKnowledgeEP01-4K out/NETWORK_KNOWLEDGE_EP01_2160x3840.mp4 --codec=h264",
+    "still": "remotion still src/index.ts NetworkKnowledgeEP01 out/EP01-preview.png --frame=90",
+    "verify:voiceover": "node scripts/verify-voiceover.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.3.0"
+  }
+}
