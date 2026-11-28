@@ -124,25 +124,17 @@ const Content:React.FC<{scene:number;phase:number;f:number}>=({scene,phase,f})=>
  if(phase===3)return <><Person x={300} y={1330} f={f}/><Person x={780} y={1330} f={f} color="#FF91B5"/><path d="M350 970 Q540 760 730 970" stroke="#6DEBFF" strokeWidth="14" fill="none" strokeDasharray="20 15" strokeDashoffset={-f*5}/></>;
  return <><House x={540} y={1210}/><Cable f={f} y={1040}/></>;
 };
-const TRANSITIONS=["zoom","pan","rotate","iris","diagonal"];
 export const SceneMotionLayer:React.FC<Props>=({scene,phase,phaseProgress})=>{
  const f=useCurrentFrame();
- const enter=interpolate(phaseProgress,[0,.16,.78,1],[0,1,1,0],clamp);
- const camera=TRANSITIONS[(scene+phase)%TRANSITIONS.length];
- const zoom=camera==="zoom"?interpolate(phaseProgress,[0,.25,.72,1],[1.48,1,1.08,.72],clamp):camera==="iris"?interpolate(phaseProgress,[0,.22,.78,1],[.35,1,1,1.25],clamp):interpolate(phaseProgress,[0,.2,.8,1],[1.18,1,1.04,.9],clamp);
- const rotate=camera==="rotate"?interpolate(phaseProgress,[0,.2,.8,1],[-5,0,0,4],clamp):0;
- const tx=camera==="pan"?interpolate(phaseProgress,[0,.25,.75,1],[180,0,-50,-220],clamp):Math.sin(f/45+scene)*12;
- const ty=camera==="pan"?interpolate(phaseProgress,[0,.25,.75,1],[80,0,0,-80],clamp):interpolate(phaseProgress,[0,1],[45,-25],clamp);
- const wipe=interpolate(phaseProgress,[0,.22,.36],[1080,1080,-1080],{extrapolateRight:"clamp"});
- const iris=interpolate(phaseProgress,[0,.22,.4],[0,0,1550],{extrapolateRight:"clamp"});
+ // Stable, restrained camera drift: no competing zoom/pan/rotate/iris/wipe layers.
+ const zoom=interpolate(phaseProgress,[0,1],[1.025,1.055],clamp);
+ const tx=interpolate(phaseProgress,[0,1],[0,-12],clamp);
+ const ty=interpolate(phaseProgress,[0,1],[8,-8],clamp);
  return <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>
   <Background scene={scene} phase={phase} f={f}/>
-  <g opacity={enter} transform={`translate(${540+tx} ${960+ty}) rotate(${rotate}) scale(${zoom}) translate(-540 -960)`}>
+  <g transform={`translate(${540+tx} ${960+ty}) scale(${zoom}) translate(-540 -960)`}>
    <Content scene={scene} phase={phase} f={f}/>
   </g>
-  {camera==="diagonal"&&<path d={`M${wipe} 0 L${wipe+280} 0 L${wipe-520} 1920 L${wipe-800} 1920Z`} fill="#6DEBFF" opacity={phaseProgress<.38?.8:0}/>}
-  {camera==="iris"&&<circle cx="540" cy="960" r={iris} fill="none" stroke="#D8FAFF" strokeWidth="28" opacity={phaseProgress<.4?.9:0}/>}
-  {camera==="rotate"&&<path d="M-100 1600 Q540 1200 1180 1600" stroke="#FFE08A" strokeWidth="18" fill="none" strokeDasharray="28 20" strokeDashoffset={-f*7} opacity=".75"/>}
-  <rect x="22" y="22" width="1036" height="1876" rx="42" fill="none" stroke="#79EFFF" strokeWidth="4" opacity=".5"/>
+  <rect x="22" y="22" width="1036" height="1876" rx="42" fill="none" stroke="#79EFFF" strokeWidth="4" opacity=".35"/>
  </svg>;
 };
