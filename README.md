@@ -1,29 +1,39 @@
 # NETWORK KNOWLEDGE — EP 01
-## Apa Kamu Tahu? Internet Bisa Berjalan Melalui Cahaya
 
-Repository ini sekarang menggunakan materi **EP 01 Fiber Optic** sebagai komposisi utama. Materi FWA lama tidak lagi menjadi video utama.
+**Apa Kamu Tahu? Internet Bisa Berjalan Melalui Cahaya**
 
-### Produksi
-- Format portrait 9:16, 1080 × 1920, 30 fps
-- Composition: `NetworkKnowledgeEP01` (1080p) dan `NetworkKnowledgeEP01_4K`
-- 9 scene: opening hook, fiber optic, core/cladding, optical data, network journey, benefits, recap, XL HOME bridge, XL HOME end card.
-- Durasi editorial: 155 detik (2 menit 35 detik); sesuaikan kembali berdasarkan durasi final voice-over ElevenLabs.
-- Style: navy/electric blue/cyan/white, aksen green/yellow; 2D cartoon + 3D-style technical illustrations + animated motion infographic.
+This repository now targets EP01 only. The previous FWA explainer composition and voice-over set are legacy material and are not registered in the Remotion root.
 
-### Jalankan
+## Master format
+- Portrait 9:16, 1080 × 1920, 30 fps
+- 9 scenes, exact storyboard timecodes, total 150 seconds (02:30)
+- Embedded Indonesian subtitles plus editable SRT at `public/subtitles/NETWORK_KNOWLEDGE_EP01_ID.srt`
+- Visual direction: vivid navy/electric blue/cyan/white, yellow and green accents; cartoon 2D characters, stylized 3D fiber/city/home illustration, animated light pulses, particles, parallax, camera push/pull, zoom and transitions.
+- Scene 09 commercial: XL HOME FWA and FTTH, biaya awal Rp0, gratis pemasangan, gratis langganan bulan pertama, website and WhatsApp CTA. Promo wording is retained per current campaign instruction; *syarat dan ketentuan berlaku* and check local availability.
+
+## Voice-over upload
+Upload nine ElevenLabs MP3 files to `public/voice/ep01/`:
+`scene-01.mp3` … `scene-09.mp3`.
+After all files are uploaded, enable `voiceOverEnabled: true` in Remotion Studio composition input props. Default is false so the composition remains previewable before VO files exist. Captions are provisional scene-timed captions; re-time them against the final audio before master export if generated VO durations differ from the storyboard.
+
+## Commands
 ```bash
 npm install
-npm run start
 npm run typecheck
+npm run start
 npm run build:1080
+npm run build:4k
 ```
 
-### Voice-over
-Teks voice-over per scene tersedia pada file yang diunggah pengguna. Komposisi saat ini menampilkan caption per bagian dan belum memasang MP3 voice-over karena paket yang tersedia berisi TXT, bukan audio. Setelah MP3 ElevenLabs tersedia, tambahkan file ke `public/audio/voiceover/` dan sinkronkan per scene. Jangan gunakan MP3 FWA lama untuk EP 01.
+Composition IDs: `NetworkKnowledgeEP01` and `NetworkKnowledgeEP01-4K`.
 
-### Branding
-NETWORK KNOWLEDGE — Discover the Technology. Understand the Connection.
-XL HOME commercial hanya pada scene 08–09. Gunakan logo resmi XL HOME dari asset yang disetujui saat tersedia. FWA dan FTTH ditampilkan sebagai opsi berdasarkan coverage; tidak menjanjikan semua lokasi tersedia. Promo/harga tidak ditampilkan karena belum dikonfirmasi dalam naskah EP01. Kontak: www.xlhomewifi.web.id • 0878-1871-4683.
+## Project map
+- `src/Root.tsx` — registers EP01 1080p and 4K compositions
+- `src/NetworkKnowledgeEP01.tsx` — scene sequencing, subtitles, motion and optional VO
+- `src/timelineEP01.ts` — canonical script and timing
+- `src/scenes/NetworkKnowledgeScenes.tsx` — nine scene illustrations
+- `src/scenes/shared.tsx` — reusable 2D illustrated objects and characters
+- `public/voice/ep01/` — ElevenLabs MP3 upload slot
+- `public/subtitles/NETWORK_KNOWLEDGE_EP01_ID.srt` — editable subtitles
 
-### Catatan teknis
-Scene visuals are native Remotion SVG/React components, not a flattened storyboard montage. Each scene is composed in a full 1080×1920 vertical canvas. The storyboard reference is used for visual direction: framed scene cards, bold rounded typography, navy/electric blue glow, cartoon host, fiber-optic 3D-style illustrations and commercial end-card hierarchy.
+The Remotion source uses authored vector illustrations and motion; the attached storyboard is the visual reference, not a flattened full-frame image in the output.
