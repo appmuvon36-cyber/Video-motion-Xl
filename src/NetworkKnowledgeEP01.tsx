@@ -12,6 +12,7 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
  const active=lines.map(text=>{const from=acc/total*duration;acc+=text.length;return{text,from,to:acc/total*duration};}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};
  const phase=Math.min(4,Math.floor(f/Math.max(1,duration/5)));
  const phaseProgress=(f-phase*(duration/5))/(duration/5);
+ const wipe=interpolate(f,[0,22],[1120,-520],{extrapolateRight:"clamp"});
  const captionIn=interpolate(f,[0,10],[0,1],{extrapolateRight:"clamp"});
  const captionOut=interpolate(f,[duration-10,duration],[1,0],{extrapolateLeft:"clamp"});
  const captionSize=active.text.length>48?24:27;
