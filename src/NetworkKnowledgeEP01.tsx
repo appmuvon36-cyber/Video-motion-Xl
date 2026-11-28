@@ -1,18 +1,30 @@
 import React from "react";
-import {AbsoluteFill,Sequence,useCurrentFrame} from "remotion";
+import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame,useVideoConfig,interpolate} from "remotion";
 import {scenes,starts,sceneFrames} from "./timelineEP01";
 import {EP01Art} from "./scenes/NetworkKnowledgeScenes";
-const C=["#071B49","#075FE8","#39D8FF","#FFFFFF","#13C58B","#FFD83D"];
-const chunks=(s:string)=>{const a=s.match(/[^.!?]+[.!?]?/g)?.map(x=>x.trim()).filter(Boolean)||[s];let out:string[]=[];let cur="";for(const p of a){if((cur+" "+p).trim().length>74&&cur){out.push(cur);cur=p}else cur=(cur+" "+p).trim()}if(cur)out.push(cur);return out};
-const Scene:React.FC<{scene:any;index:number;duration:number}> = ({scene,index,duration})=>{const f=useCurrentFrame();const lines=chunks(scene.vo);const weights=lines.map(x=>x.length);const total=weights.reduce((a,b)=>a+b,0);let acc=0;const active=lines.map((text)=>{const from=acc/total*duration;acc+=text.length;return {text,from,to:acc/total*duration}}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};const pulse=1+Math.sin(f/12)*.012;return <AbsoluteFill style={{background:"linear-gradient(145deg,#071B49,#075FE8 58%,#031846)",fontFamily:"Inter,Arial,sans-serif",overflow:"hidden"}}>
-<div style={{position:"absolute",inset:22,border:"5px solid #39D8FF",borderRadius:34,boxShadow:"0 0 28px #39D8FF88"}}/>
-<div style={{position:"absolute",top:48,left:55,right:55,display:"flex",justifyContent:"space-between",alignItems:"center",color:"#fff"}}>
-<div style={{fontSize:35,fontWeight:1000,lineHeight:.9,letterSpacing:1}}>NETWORK<br/><span style={{color:"#39D8FF"}}>KNOWLEDGE</span></div>
-<div style={{background:"#fff",color:"#071B49",padding:"12px 24px",borderRadius:32,fontWeight:1000,fontSize:27}}>EP 01</div></div>
-<div style={{position:"absolute",top:205,left:55,right:55,textAlign:"center",color:"#fff",fontSize:46,fontWeight:1000,lineHeight:1.12,textShadow:"0 5px 0 #05245C,0 0 20px #39D8FF"}}>{scene.title}</div>
-<div style={{position:"absolute",top:470,left:30,right:30,height:830,transform:`scale(${pulse})`}}><EP01Art scene={scene.visual}/></div>
-<div style={{position:"absolute",left:65,right:65,bottom:145,display:"flex",justifyContent:"center"}}><div style={{background:"rgba(255,255,255,.96)",border:"4px solid #39D8FF",borderRadius:28,padding:"20px 28px",color:"#071B49",fontSize:29,fontWeight:850,lineHeight:1.22,textAlign:"center",boxShadow:"0 8px 24px #00143D66"}}>{active.text}</div></div>
-<div style={{position:"absolute",bottom:65,left:65,right:65,display:"flex",justifyContent:"space-between",color:"#fff",fontSize:22,fontWeight:900}}><span>SCENE {scene.id} / 09</span><span>{Math.ceil(f/30)}s</span></div>
-<div style={{position:"absolute",bottom:30,left:65,right:65,height:8,background:"#FFFFFF55",borderRadius:9}}><div style={{height:"100%",width:`${Math.min(100,f/duration*100)}%`,background:"#FFD83D",borderRadius:9}}/></div>
-</AbsoluteFill>};
-export const NetworkKnowledgeEP01:React.FC=()=> <AbsoluteFill>{scenes.map((s,i)=><Sequence key={s.id} from={starts[i]} durationInFrames={sceneFrames[i]}><Scene scene={s} index={i} duration={sceneFrames[i]}/></Sequence>)}</AbsoluteFill>;
+
+type Props = {voiceOverEnabled?: boolean};
+const splitCaption=(text:string)=>{const sentences=text.match(/[^.!?]+[.!?]?/g)?.map(x=>x.trim()).filter(Boolean)||[text];const out:string[]=[];let current="";for(const sentence of sentences){if((current+" "+sentence).trim().length>68&&current){out.push(current);current=sentence;}else current=(current+" "+sentence).trim();}if(current)out.push(current);return out;};
+const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;voiceOverEnabled:boolean}>=({scene,index,duration,voiceOverEnabled})=>{
+ const f=useCurrentFrame();const {fps}=useVideoConfig();const lines=splitCaption(scene.vo);const weights=lines.map(x=>x.length);const total=weights.reduce((a,b)=>a+b,0);let acc=0;
+ const active=lines.map(text=>{const from=acc/total*duration;acc+=text.length;return{text,from,to:acc/total*duration};}).find(x=>f>=x.from&&f<x.to)||{text:lines[lines.length-1],from:0,to:duration};
+ const progress=f/Math.max(1,duration);const zoom=interpolate(f,[0,duration],[1.015,1.105]);const floatX=Math.sin(f/21+index)*17;const floatY=Math.cos(f/27+index*.4)*12;
+ const intro=interpolate(f,[0,14],[0,1],{extrapolateRight:"clamp"});const outro=interpolate(f,[duration-14,duration],[1,0],{extrapolateLeft:"clamp"});
+ return <AbsoluteFill style={{background:"linear-gradient(150deg,#061944 0%,#0756C5 48%,#03143A 100%)",fontFamily:"Inter,Arial,sans-serif",overflow:"hidden"}}>
+  <AbsoluteFill style={{opacity:.3,backgroundImage:"radial-gradient(circle at 18% 24%,#39D8FF 0 2px,transparent 4px),radial-gradient(circle at 78% 68%,#FFFFFF 0 2px,transparent 4px)",backgroundSize:"74px 86px",transform:`translate(${floatX}px,${floatY}px)`}}/>
+  <div style={{position:"absolute",inset:18,border:"5px solid #39D8FF",borderRadius:34,boxShadow:"0 0 32px #39D8FF99",opacity:intro}}/>
+  <div style={{position:"absolute",top:35,left:48,right:48,display:"flex",justifyContent:"space-between",alignItems:"center",zIndex:5}}>
+   <div style={{fontSize:29,fontWeight:1000,lineHeight:.92,letterSpacing:1,color:"white",textShadow:"0 3px 8px #00143D"}}>NETWORK<br/><span style={{color:"#39D8FF"}}>KNOWLEDGE</span></div>
+   <div style={{background:"white",color:"#071B49",padding:"10px 22px",borderRadius:32,fontWeight:1000,fontSize:24}}>EP 01</div>
+  </div>
+  <div style={{position:"absolute",top:168,left:44,right:44,textAlign:"center",color:"#fff",fontSize:index===0?43:48,fontWeight:1000,lineHeight:1.08,textShadow:"0 5px 0 #05245C,0 0 22px #39D8FF",zIndex:4,transform:`translateY(${(1-intro)*35}px)`,opacity:intro}}>{scene.title}</div>
+  <div style={{position:"absolute",top:365,left:18,right:18,height:1120,transform:`scale(${zoom}) translate(${floatX}px,${floatY}px)`,transformOrigin:"50% 50%",opacity:outro}}><EP01Art scene={scene.visual}/></div>
+  {index===8&&<div style={{position:"absolute",top:1190,left:48,right:48,zIndex:6,display:"flex",justifyContent:"center",gap:18}}><div style={{background:"#FFFFFFF2",color:"#06245B",border:"3px solid #39D8FF",borderRadius:24,padding:"12px 18px",fontSize:25,fontWeight:950,textAlign:"center"}}>BIAYA AWAL Rp0</div><div style={{background:"#FFFFFFF2",color:"#06245B",border:"3px solid #39D8FF",borderRadius:24,padding:"12px 18px",fontSize:22,fontWeight:950,textAlign:"center"}}>GRATIS PASANG & BULAN PERTAMA*</div></div>}
+  <div style={{position:"absolute",left:52,right:52,bottom:128,zIndex:8,display:"flex",justifyContent:"center",opacity:outro}}><div style={{maxWidth:930,background:"rgba(255,255,255,.97)",border:"4px solid #39D8FF",borderRadius:28,padding:"16px 24px",color:"#071B49",fontSize:28,fontWeight:900,lineHeight:1.2,textAlign:"center",boxShadow:"0 9px 28px #00143D88"}}>{active.text}</div></div>
+  {index===8&&<div style={{position:"absolute",bottom:77,left:42,right:42,zIndex:9,textAlign:"center",color:"#fff",fontSize:18,fontWeight:800,textShadow:"0 2px 5px #00143D"}}>*Syarat dan ketentuan berlaku. Ketersediaan layanan mengikuti hasil cek jaringan.</div>}
+  <div style={{position:"absolute",bottom:42,left:52,right:52,zIndex:10,display:"flex",justifyContent:"space-between",color:"#fff",fontSize:19,fontWeight:900,textShadow:"0 2px 5px #00143D"}}><span>SCENE {scene.id} / 09</span><span>{Math.floor(f/fps)}s</span></div>
+  <div style={{position:"absolute",bottom:20,left:52,right:52,height:7,background:"#FFFFFF55",borderRadius:9,zIndex:10}}><div style={{height:"100%",width:`${Math.min(100,progress*100)}%`,background:"#FFD83D",borderRadius:9}}/></div>
+  {voiceOverEnabled?<Audio src={staticFile(`voice/ep01/${scene.audio}`)} volume={1}/>:null}
+ </AbsoluteFill>;
+};
+export const NetworkKnowledgeEP01:React.FC<Props>=({voiceOverEnabled=false})=><AbsoluteFill>{scenes.map((scene,index)=><Sequence key={scene.id} from={starts[index]} durationInFrames={sceneFrames[index]}><Scene scene={scene} index={index} duration={sceneFrames[index]} voiceOverEnabled={voiceOverEnabled}/></Sequence>)}</AbsoluteFill>;
