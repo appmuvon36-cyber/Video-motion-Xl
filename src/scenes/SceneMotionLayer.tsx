@@ -94,7 +94,7 @@ const Content:React.FC<{scene:number;phase:number;f:number}>=({scene,phase,f})=>
   if(phase===1)return <><Garden f={f}/><path d="M0 1210 Q270 1070 540 1210 T1080 1180" fill="none" stroke="#63E9E5" strokeWidth="12"/></>;
   if(phase===2)return <><Building x={80} y={1330} w={190} h={430} f={f}/><Building x={330} y={1330} w={190} h={590} f={f}/><Building x={580} y={1330} w={190} h={480} f={f}/><Building x={830} y={1330} w={190} h={650} f={f}/></>;
   if(phase===3)return <><MapNetwork f={f}/><Cable f={f} y={1190}/></>;
-  return <><House x={260} y={1280} scale=".8" as any/><Tower x={820} y={1370} f={f}/><Cable f={f} y={1050}/></>;
+  return <><House x={260} y={1280} scale={0.8}/><Tower x={820} y={1370} f={f}/><Cable f={f} y={1050}/></>;
  }
  if(scene===6){
   if(phase===0)return <><Tower x={540} y={1420} f={f}/><Cable f={f} y={1140}/></>;
