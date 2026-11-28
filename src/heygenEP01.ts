@@ -2,8 +2,10 @@ export type HeyGenFootage={src:string;durationInFrames:number;sourceStartSeconds
 
 // Use the original HeyGen master directly. No Cloudinary crop transformation is applied.
 // Watermark concealment is handled by the Remotion viewport zoom, not by altering the source.
-const master="https://res.cloudinary.com/oiqyjqeg/video/upload/v1795851930/network-knowledge/ep01/network-knowledge/ep01/heygen-master-marked.mp4";
-const shot=(start:number,duration:number)=>`${master}#t=${start},${start+duration}`;
+const cloudinaryBase="https://res.cloudinary.com/oiqyjqeg/video/upload";
+const master="/v1795851930/network-knowledge/ep01/network-knowledge/ep01/heygen-master-marked.mp4";
+// Segment trimming only (so/du); deliberately no c_crop or crop geometry.
+const shot=(start:number,duration:number)=>`${cloudinaryBase}/so_${start},du_${duration}${master}`;
 export const heygenFootageByScene:Record<string,HeyGenFootage>={
  "01":{src:shot(0,5),durationInFrames:150,sourceStartSeconds:0,sceneId:"01",description:"City skyline at dusk"},
  "02":{src:shot(5,5.333),durationInFrames:160,sourceStartSeconds:5,sceneId:"02",description:"Telecommunication tower in green landscape"},
