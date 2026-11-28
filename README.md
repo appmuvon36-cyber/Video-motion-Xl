@@ -1,51 +1,29 @@
-# XL HOME — Apa Itu FWA? (Remotion)
+# NETWORK KNOWLEDGE — EP 01
+## Apa Kamu Tahu? Internet Bisa Berjalan Melalui Cahaya
 
-Starter project Remotion vertikal berdasarkan naskah produksi FWA yang diberikan.
+Repository ini sekarang menggunakan materi **EP 01 Fiber Optic** sebagai komposisi utama. Materi FWA lama tidak lagi menjadi video utama.
 
-## Spesifikasi
-- 9:16, 30 fps
-- Edukasi: 190 detik (berdasarkan timecode scene di naskah)
-- Iklan: 20 detik
-- Total: 210 detik / 3 menit 30 detik
-- Composition: 1080×1920 dan 2160×3840
-- Warna: #0647B8, #0879E8, #18C9E8, #FFFFFF, #FFD500, #082B68
+### Produksi
+- Format portrait 9:16, 1080 × 1920, 30 fps
+- Composition: `NetworkKnowledgeEP01` (1080p) dan `NetworkKnowledgeEP01_4K`
+- 9 scene: opening hook, fiber optic, core/cladding, optical data, network journey, benefits, recap, XL HOME bridge, XL HOME end card.
+- Durasi editorial: 155 detik (2 menit 35 detik); sesuaikan kembali berdasarkan durasi final voice-over ElevenLabs.
+- Style: navy/electric blue/cyan/white, aksen green/yellow; 2D cartoon + 3D-style technical illustrations + animated motion infographic.
 
-## Catatan durasi
-Dokumen brief memiliki ketidaksesuaian: metadata menyebut edukasi ±2:50 + iklan 20 detik, tetapi timecode scene 01–10 berakhir di 03:10 dan iklan mulai 03:10. Project ini mengikuti timecode scene rinci: edukasi 03:10 + iklan 00:20 = 03:30. Ubah `src/timeline.ts` jika ingin memadatkan durasi.
-
-## Jalankan
+### Jalankan
 ```bash
 npm install
 npm run start
-```
-
-## Render
-```bash
+npm run typecheck
 npm run build:1080
-npm run build:4k
 ```
 
-## Audio
-Semua 13 voice-over MP3 tersedia di `public/audio/voiceover/` dan terhubung ke scene Remotion masing-masing. Musik latar dapat ditempatkan di `public/audio/music/`.
+### Voice-over
+Teks voice-over per scene tersedia pada file yang diunggah pengguna. Komposisi saat ini menampilkan caption per bagian dan belum memasang MP3 voice-over karena paket yang tersedia berisi TXT, bukan audio. Setelah MP3 ElevenLabs tersedia, tambahkan file ke `public/audio/voiceover/` dan sinkronkan per scene. Jangan gunakan MP3 FWA lama untuk EP 01.
 
-## Logo
-Logo resmi yang disediakan disimpan di `public/assets/xlhome-logo.png` dan digunakan oleh komponen Logo. Pertahankan proporsi aslinya.
+### Branding
+NETWORK KNOWLEDGE — Discover the Technology. Understand the Connection.
+XL HOME commercial hanya pada scene 08–09. Gunakan logo resmi XL HOME dari asset yang disetujui saat tersedia. FWA dan FTTH ditampilkan sebagai opsi berdasarkan coverage; tidak menjanjikan semua lokasi tersedia. Promo/harga tidak ditampilkan karena belum dikonfirmasi dalam naskah EP01. Kontak: www.xlhomewifi.web.id • 0878-1871-4683.
 
-## Harga dan promo
-Teks iklan mengikuti brief:
-- FWA 50 Mbps Rp650.000 / 4 bulan
-- FWA 100 Mbps Rp790.000 / 4 bulan
-- FWA 100 Mbps Rp219.000 / bulan
-- FTTH 250 Mbps Rp229.000 / bulan
-- FTTH 300 Mbps Rp239.000 / bulan
-- FTTH 400 Mbps Rp299.000 / bulan
-- Gratis pemasangan dan gratis langganan bulan pertama sesuai syarat program.
-Verifikasi ulang harga, kelayakan promo, dan ketersediaan jaringan sebelum tayang.
-
-## Struktur
-- `src/Root.tsx`: dua komposisi 1080p dan 4K
-- `src/XLHomeFWA.tsx`: komposisi utama
-- `src/Scenes.tsx`: scene edukasi + promo
-- `src/Visuals.tsx`: ilustrasi SVG/isometric buatan project
-- `src/timeline.ts`: timecode dan copy layar
-- `public/subtitles/FWA_ID.srt`: subtitle referensi
+### Catatan teknis
+Scene visuals are native Remotion SVG/React components, not a flattened storyboard montage. Each scene is composed in a full 1080×1920 vertical canvas. The storyboard reference is used for visual direction: framed scene cards, bold rounded typography, navy/electric blue glow, cartoon host, fiber-optic 3D-style illustrations and commercial end-card hierarchy.
