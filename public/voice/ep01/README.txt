@@ -1,7 +1,7 @@
-NETWORK KNOWLEDGE — EP01 VOICE-OVER UPLOAD SLOT
-Upload exactly one ElevenLabs MP3 per scene using these filenames:
+NETWORK KNOWLEDGE — EP01 VOICE-OVER
+All nine ElevenLabs MP3 files are now uploaded in this folder and wired into Remotion:
 scene-01.mp3 through scene-09.mp3.
-Place them in this folder: public/voice/ep01/.
-Do not upload the old FWA voice-over here.
-In Remotion Studio, set composition input prop voiceOverEnabled=true after all nine files are present.
-Each scene is timed to the storyboard's fixed durations. If a generated VO is longer/shorter, update the scene duration/timeline and SRT after measuring the final audio; do not time-stretch speech.
+Voice-over playback is enabled by default for both 1080p and 4K compositions.
+Durations have been measured from MPEG audio frames and the scene timeline is aligned to whole 30fps frames.
+Run: npm run verify:voiceover
+If any MP3 is replaced, rerun verification and update src/timelineEP01.ts and public/subtitles/NETWORK_KNOWLEDGE_EP01_ID.srt to match the new duration.
