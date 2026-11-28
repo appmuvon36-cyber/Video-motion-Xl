@@ -15,7 +15,7 @@ export const Scene12Packages:React.FC=()=>{
  const f=useCurrentFrame();
  // Official price mapping from the supplied XL HOME campaign artwork.
  // FWA: 50/100 Mbps, each price covers 4 months.
- const fwa=[{speed:"50 Mbps",price:"Rp650.000"},{speed:"100 Mbps",price:"Rp790.000"}];
+ const fwa=[\n  {speed:"50 Mbps",price:"Rp650.000",period:"/ 4 bulan"},\n  {speed:"100 Mbps",price:"Rp790.000",period:"/ 4 bulan"},\n  {speed:"100 Mbps",price:"Rp219.000",period:"/ bulan"}\n ];
  // FTTH: all four speeds are monthly prices. Rp219.000 belongs ONLY to FTTH 100 Mbps.
  const ftth=[
   {speed:"100 Mbps",price:"Rp219.000"},
@@ -30,7 +30,7 @@ export const Scene12Packages:React.FC=()=>{
    <path d="M34 0 H421 Q455 0 455 34 V105 H0 V34 Q0 0 34 0Z" fill="#0647B8"/>
    <text x="227" y="48" fill="#FFFFFF" fontSize="42" fontWeight="1000" textAnchor="middle">XL SATU FWA</text>
    <text x="227" y="82" fill="#BDF6FF" fontSize="22" fontWeight="900" textAnchor="middle">TANPA KABEL • FIXED WIRELESS</text>
-   <g transform="translate(26 132)">{fwa.map((v,i)=><PackageRow key={v.speed} y={i*126} speed={v.speed} price={v.price} period="/ 4 bulan" f={f} index={i} accent="#42DFFF"/>)}</g>
+   <g transform="translate(26 122)">{fwa.map((v,i)=><PackageRow key={v.speed+"-"+v.price} y={i*112} speed={v.speed} price={v.price} period={v.period} f={f} index={i} accent="#42DFFF"/>)}</g>
    <rect x="34" y="420" width="387" height="150" rx="24" fill="#D6F5FF"/>
    <text x="227" y="462" fill="#0647B8" fontSize="27" fontWeight="1000" textAnchor="middle">PAKET FWA</text>
    <text x="227" y="500" fill="#274A70" fontSize="22" fontWeight="850" textAnchor="middle">50 Mbps • Rp650.000 / 4 bulan</text>
@@ -41,7 +41,7 @@ export const Scene12Packages:React.FC=()=>{
    <path d="M34 0 H421 Q455 0 455 34 V105 H0 V34 Q0 0 34 0Z" fill="#34217F"/>
    <text x="227" y="48" fill="#FFFFFF" fontSize="42" fontWeight="1000" textAnchor="middle">XL SATU FTTH</text>
    <text x="227" y="82" fill="#FFE98A" fontSize="22" fontWeight="900" textAnchor="middle">FIBER OPTIC • FIBER TO THE HOME</text>
-   <g transform="translate(26 122)">{ftth.map((v,i)=><PackageRow key={v.speed} y={i*108} speed={v.speed} price={v.price} period="/ bulan" f={f} index={i+2} accent="#C6CFFF"/>)}</g>
+   <g transform="translate(26 155)">{ftth.map((v,i)=><PackageRow key={v.speed} y={i*125} speed={v.speed} price={v.price} period="/ bulan" f={f} index={i+3} accent="#C6CFFF"/>)}</g>
    <rect x="34" y="565" width="387" height="35" rx="16" fill="#E4E8FF"/>
    <text x="227" y="590" fill="#34217F" fontSize="21" fontWeight="1000" textAnchor="middle">SELURUH HARGA FTTH PER BULAN</text>
   </g>
