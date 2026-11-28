@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,Sequence} from "remotion";
+import {AbsoluteFill,Sequence,useCurrentFrame} from "remotion";
 import {scenes,starts,sceneFrames} from "./timelineEP01";
 import {EP01Art} from "./scenes/NetworkKnowledgeScenes";
 const C=["#071B49","#075FE8","#39D8FF","#FFFFFF","#13C58B","#FFD83D"];
