@@ -24,9 +24,9 @@ const Scene:React.FC<{scene:typeof scenes[number];index:number;duration:number;v
   <AbsoluteFill style={{opacity:.18,backgroundImage:"radial-gradient(circle at 18% 24%,#39D8FF 0 2px,transparent 4px),radial-gradient(circle at 78% 68%,#FFFFFF 0 2px,transparent 4px)",backgroundSize:"74px 86px",transform:`translate(${panX}px,${panY}px)`}}/>
   <div style={{position:"absolute",inset:20,border:"3px solid #39D8FF66",borderRadius:38,boxShadow:"inset 0 0 70px #39D8FF18",opacity:intro}}/>
   <div style={{position:"absolute",top:120,left:0,right:0,height:1390,overflow:"hidden",transform:`scale(${zoom}) translate(${panX}px,${panY}px)`,transformOrigin:"50% 50%"}}>
-   <EP01Art scene={scene.visual} phase={phase}/>
+   <div style={{position:"absolute",inset:0,opacity:phase===0?interpolate(phaseProgress,[0,.72,1],[1,1,0],{extrapolateRight:"clamp"}):0,transform:`scale(${1+phaseProgress*.035})`,transformOrigin:"50% 50%"}}><EP01Art scene={scene.visual} phase={0}/></div>
   </div>
-  <SceneMotionLayer scene={scene.visual} phase={phase}/>
+  <SceneMotionLayer scene={scene.visual} phase={phase} phaseProgress={phaseProgress}/>
   <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:7,opacity:interpolate(f,[0,6,20,28],[0,.85,.45,0],{extrapolateRight:"clamp"})}}>
    <polygon points={`0,0 ${wipe},0 ${wipe-280},1920 0,1920`} fill="#FFFFFF"/>
    <polygon points={`${wipe-48},0 ${wipe+38},0 ${wipe-242},1920 ${wipe-328},1920`} fill="#35E5FF" opacity=".9"/>
