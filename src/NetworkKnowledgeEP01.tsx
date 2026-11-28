@@ -10,7 +10,7 @@ const Scene:React.FC<{scene:any;index:number;duration:number}> = ({scene,index,d
 <div style={{fontSize:35,fontWeight:1000,lineHeight:.9,letterSpacing:1}}>NETWORK<br/><span style={{color:"#39D8FF"}}>KNOWLEDGE</span></div>
 <div style={{background:"#fff",color:"#071B49",padding:"12px 24px",borderRadius:32,fontWeight:1000,fontSize:27}}>EP 01</div></div>
 <div style={{position:"absolute",top:205,left:55,right:55,textAlign:"center",color:"#fff",fontSize:46,fontWeight:1000,lineHeight:1.12,textShadow:"0 5px 0 #05245C,0 0 20px #39D8FF"}}>{scene.title}</div>
-<div style={{position:"absolute",top:350,left:30,right:30,height:1120,transform:`scale(${pulse})`}}><EP01Art scene={scene.visual}/></div>
+<div style={{position:"absolute",top:470,left:30,right:30,height:830,transform:`scale(${pulse})`}}><EP01Art scene={scene.visual}/></div>
 <div style={{position:"absolute",left:65,right:65,bottom:145,display:"flex",justifyContent:"center"}}><div style={{background:"rgba(255,255,255,.96)",border:"4px solid #39D8FF",borderRadius:28,padding:"20px 28px",color:"#071B49",fontSize:29,fontWeight:850,lineHeight:1.22,textAlign:"center",boxShadow:"0 8px 24px #00143D66"}}>{active.text}</div></div>
 <div style={{position:"absolute",bottom:65,left:65,right:65,display:"flex",justifyContent:"space-between",color:"#fff",fontSize:22,fontWeight:900}}><span>SCENE {scene.id} / 09</span><span>{Math.ceil(f/30)}s</span></div>
 <div style={{position:"absolute",bottom:30,left:65,right:65,height:8,background:"#FFFFFF55",borderRadius:9}}><div style={{height:"100%",width:`${Math.min(100,f/duration*100)}%`,background:"#FFD83D",borderRadius:9}}/></div>
