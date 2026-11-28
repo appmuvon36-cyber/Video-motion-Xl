@@ -26,7 +26,7 @@ const XLHomeEndCard:React.FC<{frame:number;duration:number}>=({frame,duration})=
     <div style={{fontSize:25,fontWeight:800,letterSpacing:2,color:"#1769C2"}}>PILIH KONEKSI SESUAI KEBUTUHAN</div>
     <div style={{display:"flex",gap:16,justifyContent:"center",marginTop:16}}>
      <div style={{padding:"16px 26px",borderRadius:18,background:"#E4F5FF",border:"2px solid #56B8E8",fontSize:26,fontWeight:850}}>FIBER OPTIC</div>
-     <div style={{padding:"16px 26px",borderRadius:18,background:"#E4F5FF",border:"2px solid #56B8E8",fontSize:26,fontWeight:850}}>FIXED WIRELESS</div>
+     <div style={{padding:"16px 26px",borderRadius:18,background:"#E4F5FF",border:"2px solid #56B8E8",fontSize:26,fontWeight:850}}>FIXED WIRELESS ACCESS (FWA)</div>
     </div>
    </div>
    <div style={{width:"100%",height:2,background:"#C9DDED",opacity:promoIn}}/>
@@ -40,7 +40,7 @@ const XLHomeEndCard:React.FC<{frame:number;duration:number}>=({frame,duration})=
    </div>
    <div style={{width:"100%",marginTop:"auto",textAlign:"center",opacity:ctaIn,transform:`translateY(${lift(Math.round(duration*.62))}px)`}}>
     <div style={{fontSize:27,fontWeight:900,color:"#102F60",marginBottom:12}}>CEK JARINGAN & DAFTAR SEKARANG</div>
-    <div style={{background:"#1769C2",borderRadius:18,padding:"18px 20px",color:"#FFFFFF",fontSize:25,fontWeight:900}}>xlhomewifi.web.id</div>
+    <div style={{background:"#1769C2",borderRadius:18,padding:"18px 20px",color:"#FFFFFF",fontSize:25,fontWeight:900}}>www.xlhomewifi.web.id</div>
     <div style={{fontSize:25,fontWeight:850,color:"#1769C2",marginTop:12}}>0878 1871 4683</div>
     <div style={{fontSize:16,color:"#58728E",marginTop:8}}>Syarat dan ketentuan berlaku. Ketersediaan layanan mengikuti cakupan jaringan.</div>
    </div>
